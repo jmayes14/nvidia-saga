@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cases · The NVIDIA Saga</title>
+<meta name="description" content="Chip-smuggling cases in the U.S., Taiwan and Singapore.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-layer="04">
+<header class="phead"><div class="wrap">
+  <div class="bignum" aria-hidden="true">04</div>
+  <div class="kicker">Layer 04 · the cases</div>
+  <h1>The cases</h1>
+  <p class="lede">Each card is a separate investigation. Unless a card says <span class="tag t-guilty">Guilty plea</span>, everything in it is an accusation, and the people charged are presumed innocent. NVIDIA itself has not been charged in any of these cases.</p>
+</div></header>
+<main><div class="wrap">
+
+<section class="block">
+  <div class="filters pills" id="filters" role="group" aria-label="Filter cases">
+    <button class="pill" data-f="all" aria-pressed="true">All</button>
+    <button class="pill" data-f="us" aria-pressed="false">U.S. courts</button>
+    <button class="pill" data-f="asia" aria-pressed="false">Taiwan &amp; Singapore</button>
+  </div>
+  <div class="grid g2" id="cases"></div>
+</section>
+
+</div></main>
+<script src="assets/data.js"></script>
+<script src="assets/layout.js"></script>
+<script>
+const STATUS={alleged:'<span class="tag t-alleged">Alleged</span>',guilty:'<span class="tag t-guilty">Guilty plea</span><span class="tag t-alleged">Others alleged</span>',open:'<span class="tag t-listed">Entity List</span><span class="tag t-official">Under investigation</span>'};
+function draw(f){
+ document.getElementById("cases").innerHTML=CASES.filter(c=>f==="all"||c.juris===f).map(c=>`
+  <article class="panel case" id="case-${c.id}">
+    <div class="meta">${c.where} · ${c.when}</div>
+    <h3>${c.title}</h3><div>${STATUS[c.status]}</div>
+    <ul>${c.pts.map(p=>`<li>${p}</li>`).join("")}</ul>
+    <div class="src">Sources: ${c.src.map(cite).join(" ")}${ROUTES[c.id]?` · <a href="routes.html#${c.id}">See route →</a>`:""}</div>
+  </article>`).join("");
+}
+document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;
+ [...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b)); draw(b.dataset.f);});
+draw("all");
+</script>
+</body>
+</html>

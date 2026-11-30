@@ -23,6 +23,10 @@ How restricted NVIDIA AI chips reach China, built up in layers:
 - No Sayari risk scores, no private individuals' names unless they appear in reporting, and no personal details beyond official statements.
 
 ## Structure
-`docs/index.html` is a single file with no build step, served by GitHub Pages from `docs/` on `main`.
+Static files with no build step, served by GitHub Pages from `docs/` on `main`.
+- `docs/index.html` is the overview and layer stack. Each layer has its own page: `what-nvidia-does`, `rules`, `routes`, `cases`, `network`, `patterns`, `unknowns`, `sources`.
+- `docs/assets/data.js` holds every fact and source (cases, routes, network nodes).
+- `docs/assets/layout.js` builds the shared header, layer menu, previous/next buttons and footer.
+- `docs/assets/site.css` holds the theme.
 
 Snapshot date: November 30, 2026. Not affiliated with NVIDIA, Sayari or any company named.

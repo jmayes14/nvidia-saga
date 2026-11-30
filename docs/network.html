@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Megaspeed network · The NVIDIA Saga</title>
+<meta name="description" content="Ownership and trade links around Megaspeed, traced in Sayari.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-layer="05">
+<header class="phead"><div class="wrap">
+  <div class="bignum" aria-hidden="true">05</div>
+  <div class="kicker">Layer 05 · traced in Sayari</div>
+  <h1>The Megaspeed network</h1>
+  <p class="lede">Megaspeed is a Singapore cloud company that became one of NVIDIA's biggest customers in Southeast Asia. Singapore has been investigating it since February 2025. The U.S. Justice Department is leading a criminal investigation. It has not been charged with a crime. This map comes from company registries and trade records in Sayari. Click any box to see where its information comes from.</p>
+</div></header>
+<main><div class="wrap">
+
+<section class="block">
+  <div class="legend">
+    <span><svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" stroke="#d9d9d4" stroke-width="2"/></svg> owns</span>
+    <span><svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" stroke="#5f646a" stroke-width="2" stroke-dasharray="5 4"/></svg> used to own</span>
+    <span style="color:var(--sayari)"><svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="2 3"/></svg> trade records</span>
+    <span style="color:var(--news)"><svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" stroke="currentColor" stroke-width="2"/></svg> parent company</span>
+    <span style="color:var(--listed)">▢ red border = on Entity List</span>
+  </div>
+  <div class="net-wrap">
+    <div class="netscroll"><svg class="svgbox" id="netSvg" viewBox="0 0 1000 640" role="img" aria-label="Ownership and trade network around Megaspeed"></svg><p class="small swipe">← swipe to see the whole map →</p></div>
+    <aside class="panel side" id="netPanel" aria-live="polite"></aside>
+  </div>
+  <div class="callout warn"><b>Reading this carefully:</b> trade records show that goods moved between two companies. They don't show what was inside every box or where it went next. A company appearing here doesn't mean it broke any law.</div>
+</section>
+<section class="block">
+  <h2>Key findings from the records</h2>
+  <div class="grid g4">
+    <div class="panel"><span class="tag t-sayari">Sayari</span><h3>A renamed company</h3><p>Megaspeed was registered in 2015 as 7Road International and renamed in 2023. Its parent, Swiftdata, was registered on Oct 31, 2023, weeks before it took over 100% ownership.</p></div>
+    <div class="panel"><span class="tag t-sayari">Sayari</span><h3>A supplier one step from a listed company</h3><p>Speedmatrix's largest supplier in trade records is Aivres, a U.S. company that Sayari records as an Inspur subsidiary. Inspur is on the Entity List. Aivres isn't.</p></div>
+    <div class="panel"><span class="tag t-sayari">Sayari</span><h3>An owner outside the blacklist</h3><p>MSFusion used to belong to Megaspeed. It is now 100% owned by WFCT Cayman Holdings, which has no owner on record and wasn't added to the Entity List.</p></div>
+    <div class="panel"><span class="tag t-sayari">Sayari</span><h3>Volume</h3><p>Speedmatrix, registered in February 2024, has more than 2,000 incoming shipments on record. The FT reports about $4.6 billion of imports declared from Aivres alone.</p></div>
+  </div>
+</section>
+
+</div></main>
+<script src="assets/data.js"></script>
+<script src="assets/layout.js"></script>
+<script>
+const ns=document.getElementById("netSvg"), np=document.getElementById("netPanel"); const W=200,H=50;
+function renderNet(sel){
+  const col={own:"#d9d9d4",former:"#5f646a",trade:"#b48cff",parent:"#6aa6ff"};
+  let s=`<defs>${Object.entries(col).map(([t,c])=>`<marker id="m-${t}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join("")}
+   <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#16191b" stroke-width="1"/></pattern></defs>
+   <rect width="1000" height="640" fill="url(#g)"/>`;
+  EDGES.forEach(([a,b,t])=>{const A=NODES[a],B=NODES[b],dx=B.x-A.x,dy=B.y-A.y;
+    const clip=(n,sx,sy)=>{const tx=sx?(W/2)/Math.abs(sx):Infinity,ty=sy?(H/2)/Math.abs(sy):Infinity,k=Math.min(tx,ty);return [n.x+sx*k,n.y+sy*k];};
+    const [x1,y1]=clip(A,dx,dy),[x2,y2]=clip(B,-dx,-dy);
+    s+=`<line class="edge ${t}${sel&&a!==sel&&b!==sel?" dim":""}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#m-${t})"/>`;});
+  for(const [k,n] of Object.entries(NODES)){
+    s+=`<g class="node ${n.listed?"listed":""} ${sel===k?"sel":""}" data-k="${k}" tabindex="0" role="button" aria-label="${n.t}">
+      <rect x="${n.x-W/2}" y="${n.y-H/2}" width="${W}" height="${H}" rx="${n.type==="person"?24:2}"/>
+      <text x="${n.x}" y="${n.y-3}" text-anchor="middle" font-weight="600">${n.t}</text>
+      <text class="sub" x="${n.x}" y="${n.y+14}" text-anchor="middle">${n.s}</text></g>`;}
+  ns.innerHTML=s;
+}
+function showNode(k){
+  const n=NODES[k]; renderNet(k);
+  const rel=EDGES.filter(e=>e[0]===k||e[1]===k).map(([a,b,t])=>`<li>${NODES[a].t} <i>${{own:"owns",former:"used to own",trade:"ships to",parent:"is parent of"}[t]}</i> ${NODES[b].t}</li>`).join("");
+  np.innerHTML=`<div class="kicker">${n.type==="person"?"Person":"Company"}</div><h3>${n.t}</h3>
+    <div>${n.listed?'<span class="tag t-listed">Entity List</span>':''}<span class="tag t-sayari">Sayari</span></div>
+    <p style="font-size:.93rem;margin-top:8px">${n.d}</p>
+    ${rel?`<dl><dt>Links on this map</dt><dd><ul style="padding-left:16px;margin:4px 0">${rel}</ul></dd></dl>`:""}
+    <p class="small">${n.id?`<a href="${SAYARI(n.id)}" target="_blank" rel="noopener">Open in Sayari Graph ↗</a> · `:""}Sources: ${n.src.map(cite).join(" ")}</p>`;
+}
+ns.addEventListener("click",e=>{const g=e.target.closest(".node");if(g)showNode(g.dataset.k);});
+ns.addEventListener("keydown",e=>{const g=e.target.closest(".node");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();showNode(g.dataset.k);}});
+showNode("mega");
+</script>
+</body>
+</html>

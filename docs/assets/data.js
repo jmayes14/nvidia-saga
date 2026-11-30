@@ -1,0 +1,123 @@
+/* All facts live here. Every item names its sources (keys of SOURCES). */
+const SOURCES = {
+  doj_mega:{t:"DOJ & Commerce joint statement on the Megaspeed investigation (Nov 18, 2026)",u:"https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation",k:"official"},
+  doj_smci:{t:"DOJ: Three charged with conspiring to divert AI technology to China (Mar 19, 2026)",u:"https://www.justice.gov/opa/pr/three-charged-conspiring-unlawfully-divert-cutting-edge-us-artificial-intelligence",k:"official"},
+  doj_lui:{t:"DOJ: California man arrested for smuggling more than $300 million in servers to China (Oct 2026)",u:"https://www.justice.gov/opa/pr/california-man-arrested-smuggling-more-300-million-export-controlled-computer-servers-china",k:"official"},
+  doj_hao:{t:"DOJ: U.S. authorities shut down major China-linked AI tech smuggling network",u:"https://www.justice.gov/opa/pr/us-authorities-shut-down-major-china-linked-ai-tech-smuggling-network",k:"official"},
+  doj_fl:{t:"DOJ: U.S. citizens and Chinese nationals arrested for exporting AI technology to China",u:"https://www.justice.gov/opa/pr/us-citizens-and-chinese-nationals-arrested-exporting-artificial-intelligence-technology",k:"official"},
+  doj_zke:{t:"DOJ: Chinese national and two U.S. citizens charged with conspiring to smuggle AI technology (Mar 25, 2026)",u:"https://www.justice.gov/opa/pr/chinese-national-and-two-us-citizens-charged-conspiring-smuggle-artificial-intelligence",k:"official"},
+  doj_alx:{t:"DOJ: Two Chinese nationals arrested on complaint alleging illegal shipment of AI chips (ALX Solutions)",u:"https://www.justice.gov/opa/pr/two-chinese-nationals-arrested-complaint-alleging-they-illegally-shipped-china-sensitive",k:"official"},
+  fr:{t:"Federal Register 2026-23999: Additions to the Entity List (Nov 25, 2026)",u:"https://regulations.justia.com/regulations/fedreg/2026/11/25/2026-23999.html",k:"official"},
+  nv_ceo:{t:"NVIDIA: NVIDIA Announces CEO Transition (Nov 12, 2026)",u:"https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",k:"official"},
+  tw:{t:"Taiwan indicts nine over Nvidia B300 servers sent to China (Aug 24, 2026), summarizing Reuters/CNA",u:"https://www.implicator.ai/taiwan-indicts-nine-over-74-nvidia-b300-servers-routed-to-china",k:"news"},
+  sg_mha:{t:"AsiaOne: Singapore MHA on Megaspeed and Alice Huang",u:"https://www.asiaone.com/singapore/alice-huang-singapore-entry-ban-nvidia-megaspeed",k:"news"},
+  ap_mega:{t:"AP via The Independent: Megaspeed says Alice Huang left in 2025",u:"https://www.independent.co.uk/news/nvidia-singapore-chinese-todd-blanche-donald-trump-b3085208.html",k:"news"},
+  cnbc_li:{t:"CNBC: U.S. probes Megaspeed, Alice Huang as new figure emerges (Nov 23, 2026)",u:"https://www.cnbc.com/amp/2026/11/23/nvidia-megaspeed-chipmaker-us.html",k:"news"},
+  ft_aivres:{t:"Summary of Financial Times investigation: Megaspeed, Aivres and Inspur",u:"https://mlq.ai/news/ft-investigation-links-alice-huangs-megaspeed-to-a-gaming-group-inspurs-us-unit-and-an-alleged-prince-group-figure",k:"news"},
+  wired:{t:"WIRED: 4 people indicted in alleged conspiracy to smuggle supercomputers and Nvidia chips",u:"https://www.wired.com/story/smuggling-supercomputers-china-nvidia-indictment",k:"news"},
+  h200:{t:"CRN Asia: Trump greenlights Nvidia H200 sales to China",u:"https://www.crnasia.com/news/2026/components-and-peripherals/trump-greenlights-nvidia-h200-chip-sales-to-china-after-mont?itc=refresh",k:"news"},
+  s_mega:{t:"Sayari: Megaspeed International Pte Ltd",u:"https://graph.sayari.com/resource/entity/FN6-5HO_izVKgXRmQfy1jg",k:"sayari"},
+  s_speed:{t:"Sayari: Speedmatrix Sdn Bhd",u:"https://graph.sayari.com/resource/entity/mT36ZKxU6CJ3k_iSvPbE7g",k:"sayari"},
+  s_swift:{t:"Sayari: Swiftdata Pte Ltd",u:"https://graph.sayari.com/resource/entity/suMpm_3sU-j4OqC5_21HYA",k:"sayari"},
+  s_msf:{t:"Sayari: MSFusion Sdn Bhd",u:"https://graph.sayari.com/resource/entity/iIGaqak0QygB_eecCv2FTQ",k:"sayari"},
+  s_earth:{t:"Sayari: Earthmade Computer Corp",u:"https://graph.sayari.com/resource/entity/ob7j-81fFqM7oiphErBjLQ",k:"sayari"},
+  s_aivres:{t:"Sayari: Aivres Systems Inc",u:"https://graph.sayari.com/resource/entity/AyIzhROGRdxVhVGRWL0WnQ",k:"sayari"}
+};
+const KIND = {official:["t-official","Official"],news:["t-news","News"],sayari:["t-sayari","Sayari"]};
+
+const CASES = [
+  {id:"smci", title:"Super Micro co-founder case", where:"U.S. · Southern District of New York", when:"Unsealed Mar 19, 2026", status:"alleged", juris:"us",
+   pts:["Three people charged: a Super Micro co-founder, its Taiwan general manager (a fugitive), and a broker described as a \"fixer.\"",
+        "An unnamed Southeast Asian \"Company-1\" bought about $2.5 billion of servers in 2024–2025, supposedly for its own use.",
+        "At least about $510 million was diverted to China between late April and mid-May 2025 alone.",
+        "Thousands of non-working \"dummy\" servers were allegedly staged to fool Super Micro's auditors and a Commerce Department inspection."],
+   src:["doj_smci"]},
+  {id:"taiwan", title:"Taiwan B300 case", where:"Taiwan · Keelung District Prosecutors", when:"Indicted Aug 24, 2026", status:"alleged", juris:"asia",
+   pts:["Nine people charged, including a distribution manager at NVIDIA's Taiwan office and two Super Micro Taiwan sales managers.",
+        "130 servers with B300 chips were ordered for a supposed Taiwan facility. 74 reached China (50 via Indonesia, 16 directly, 8 via Japan and Hong Kong). Customs stopped 56.",
+        "The charges are forgery and breach of trust. Breaking U.S. export rules isn't itself a crime in Taiwan. Neither company was charged."],
+   src:["tw"]},
+  {id:"earthmade", title:"Earthmade Computer case", where:"U.S. · Central District of California", when:"Announced Oct 2026", status:"alleged", juris:"us",
+   pts:["Owner Greg Lui is charged with smuggling more than $300 million of GPU servers to China through Malaysia and Singapore.",
+        "From January to October 2024, Earthmade allegedly received more than $176 million from two Malaysia-based shipping companies.",
+        "Sayari shows Earthmade Computer Corp was registered in California on Nov 10, 2023, describes its business as \"Resell Computer Hardware,\" and lists Lui as CEO."],
+   src:["doj_lui","s_earth"]},
+  {id:"hao", title:"Hao Global / \"SANDKYAN\" network", where:"U.S. · Southern District of Texas", when:"Plea Oct 10, 2025", status:"guilty", juris:"us",
+   pts:["Alan Hao Hsu and his Houston-area company Hao Global LLC pleaded guilty to smuggling. Between Oct 2024 and May 2025 they exported or tried to export at least $160 million of H100 and H200 GPUs.",
+        "Two other men are charged. Workers allegedly peeled off NVIDIA labels and relabeled the GPUs \"SANDKYAN,\" a fake brand.",
+        "More than $50 million in NVIDIA hardware and cash was seized."],
+   src:["doj_hao"]},
+  {id:"florida", title:"Florida \"real estate\" case", where:"U.S. · Middle District of Florida", when:"Indictment unsealed 2025", status:"alleged", juris:"us",
+   pts:["Four people charged. 400 A100 GPUs were allegedly exported to China between Oct 2024 and Jan 2025.",
+        "Attempts to ship 10 HPE supercomputers with H100 chips and 50 H200 chips were stopped.",
+        "More than $3.89 million was allegedly wired from China. WIRED reports the purchases went through a sham real estate company."],
+   src:["doj_fl","wired"]},
+  {id:"zke", title:"\"GPU Partnership\" chat case", where:"U.S. · DOJ National Security Division", when:"Announced Mar 25, 2026", status:"alleged", juris:"us",
+   pts:["A Chinese national and two U.S. citizens are charged with conspiring to smuggle GPUs to China.",
+        "Prosecutors quote a group chat: \"I'm not breaking my back. I fake these weeks ago,\" about fake company documents."],
+   src:["doj_zke"]},
+  {id:"alx", title:"ALX Solutions case", where:"U.S. · Central District of California", when:"Complaint, 2025", status:"alleged", juris:"us",
+   pts:["Two Chinese nationals and their El Monte, California company allegedly exported AI chips to China from Oct 2022 to Jul 2025.",
+        "Prosecutors say the company was founded shortly after the license rules took effect."],
+   src:["doj_alx"]},
+  {id:"megaspeed", title:"Megaspeed investigation", where:"U.S. DOJ + Commerce · Singapore police", when:"Open since 2024 · Entity List Nov 23, 2026", status:"open", juris:"asia",
+   pts:["Commerce opened an investigation in 2024. NVIDIA put Megaspeed on its \"no sell\" list in June 2025. The Justice Department now leads a criminal investigation.",
+        "Singapore is investigating servers that passed through Singapore to Malaysia and were suspected of going on to other destinations, contrary to customs declarations.",
+        "Separately, a Chinese national, Li Ming, is charged in Singapore with misleading Super Micro. Megaspeed isn't named in those charges.",
+        "No charges against Megaspeed. The company says it runs a lawful business."],
+   src:["doj_mega","fr","sg_mha","cnbc_li","ap_mega"]}
+];
+
+const PLACES = {
+  US:{x:80,y:190,l:"United States"}, TW:{x:520,y:110,l:"Taiwan"}, JP:{x:700,y:60,l:"Japan"},
+  HK:{x:690,y:190,l:"Hong Kong"}, CN:{x:830,y:120,l:"China"}, TH:{x:430,y:230,l:"Thailand"},
+  MY:{x:500,y:300,l:"Malaysia"}, SG:{x:600,y:345,l:"Singapore"}, ID:{x:360,y:330,l:"Indonesia"},
+  SEA:{x:300,y:250,l:"Southeast Asia (unnamed)"}
+};
+const ROUTES = {
+  smci:{n:"Super Micro co-founder",legs:[["US","TW"],["TW","SEA"],["SEA","CN"]],note:"Servers assembled in the U.S. went to Super Micro's Taiwan facilities, then to \"Company-1\" in Southeast Asia. There a logistics company repacked them in unmarked boxes for China.",src:"doj_smci"},
+  taiwan:{n:"Taiwan B300",legs:[["TW","ID"],["ID","CN"],["TW","CN"],["TW","JP"],["JP","HK"],["HK","CN"]],note:"Of 74 servers that reached China, 50 went through Indonesia, 16 went directly, and 8 went through a Japanese company and Hong Kong. Customs stopped 56 more in Taiwan.",src:"tw"},
+  earthmade:{n:"Earthmade",legs:[["US","MY"],["US","SG"],["MY","CN"],["SG","CN"]],note:"Freight forwarders shipped servers to Malaysia and Singapore, where no license was needed. Co-conspirators then reshipped them to China. One shipment of 27 servers went from Los Angeles to Kuala Lumpur.",src:"doj_lui"},
+  florida:{n:"Florida case",legs:[["US","TH"],["US","MY"],["TH","CN"],["MY","CN"]],note:"According to WIRED, the hardware went to China through Thailand and Malaysia using falsified customs paperwork.",src:"wired"},
+  hao:{n:"Hao Global / SANDKYAN",legs:[["US","HK"],["US","CN"]],note:"GPUs were relabeled in U.S. warehouses, declared as generic computer parts, and shipped or attempted to be shipped to China and Hong Kong.",src:"doj_hao"},
+  megaspeed:{n:"Megaspeed (suspected)",legs:[["SG","MY"]],sus:[["MY","CN"]],note:"Singapore says servers bought through Megaspeed passed through Singapore to Malaysia without entering the Singapore market, and are suspected of then going elsewhere. The onward leg to China (dashed) hasn't been proven.",src:"sg_mha"}
+};
+
+const NODES = {
+  road:{x:150,y:70,t:"7Road International HK",s:"Hong Kong · former owner",type:"co",id:"2tnN1g-2O6Y6qClgUtLmCQ",
+    d:"Former 100% shareholder of the Singapore company when it was still called 7Road International. Reporting says 7Road was the overseas arm of a Chinese video-game developer. Sayari connects it to Chinese owners further up the chain, but marks that link only as \"possibly the same,\" so it isn't treated as confirmed here.",src:["s_mega","ap_mega"]},
+  tan:{x:470,y:60,t:"Tan Yong Pong",s:"Singapore · director, 100% owner",type:"person",id:"UgBjqNy6EV40_Aq5bF6rng",
+    d:"Recorded as director and 100% shareholder of Swiftdata. AP reports Megaspeed's shares moved to an entity he owns by November 2023, after a British Virgin Islands company (Huang Le Limited) had held them from March 2023. He hasn't been accused of wrongdoing.",src:["s_swift","ap_mega"]},
+  swift:{x:470,y:180,t:"Swiftdata Pte Ltd",s:"Singapore · reg. Oct 31, 2023",type:"co",listed:true,id:"suMpm_3sU-j4OqC5_21HYA",
+    d:"Megaspeed's parent company, holding 100%. Registered Oct 31, 2023, weeks before it took ownership. Its business is listed as data processing and hosting. Added to the Entity List Nov 23, 2026.",src:["s_swift","fr"]},
+  mega:{x:470,y:310,t:"Megaspeed International",s:"Singapore · reg. 2015 · renamed 2023",type:"co",listed:true,id:"FN6-5HO_izVKgXRmQfy1jg",
+    d:"Registered Sep 28, 2015 as 7Road International Pte Ltd and renamed in 2023. Its business is listed as cloud services, data hosting and games publishing. Owns the Malaysian and Australian subsidiaries. Trade records show it trading with Giga Computing. NVIDIA placed it on a \"no sell\" list in June 2025. Under criminal investigation, not charged. Added to the Entity List Nov 23, 2026.",src:["s_mega","doj_mega","fr"]},
+  au:{x:760,y:180,t:"Megaspeed Australia",s:"Australia · 100% owned",type:"co",id:"9N2Dh4EYOE2zTmNTiWU5Dg",
+    d:"A 100% subsidiary of Megaspeed International. Not among the seven companies added to the Entity List.",src:["s_mega"]},
+  my:{x:830,y:290,t:"Megaspeed Intl Sdn Bhd",s:"Malaysia · reg. Jul 3, 2024",type:"co",listed:true,id:"URvHx-DKHorck1VqtP1WTg",
+    d:"A 100% subsidiary of Megaspeed International, with data processing and hosting as its business. Also recorded as \"PT Megaspeed International,\" the name the Entity List uses under Malaysia.",src:["s_mega","fr"]},
+  msf:{x:830,y:410,t:"MSFusion Sdn Bhd",s:"Malaysia · reg. Mar 7, 2024",type:"co",listed:true,id:"iIGaqak0QygB_eecCv2FTQ",
+    d:"Previously owned by Megaspeed International and Speedmatrix. Now recorded as 100% owned by WFCT Cayman Holdings. Data center and hosting business. Added to the Entity List Nov 23, 2026.",src:["s_msf","fr"]},
+  wfct:{x:830,y:540,t:"WFCT Cayman Holdings",s:"Cayman · current owner of MSFusion",type:"co",id:"I8IaygQ--6o2L3Fgq6f9Hw",
+    d:"Its only relationship in Sayari is owning 100% of MSFusion. No owner on record. Not on the Entity List.",src:["s_msf"]},
+  speed:{x:470,y:450,t:"Speedmatrix Sdn Bhd",s:"Malaysia · reg. Feb 7, 2024",type:"co",listed:true,id:"mT36ZKxU6CJ3k_iSvPbE7g",
+    d:"Megaspeed's Malaysian subsidiary, with addresses at data center campuses in Johor. Sayari shows more than 2,000 incoming shipments and about two dozen outgoing. Its main suppliers are Aivres Systems and Giga Computing. It shipped to Megaspeed (Thailand), NVIDIA International and a Hong Kong logistics company. The FT reports about $4.6 billion of imports declared from Aivres. Added to the Entity List Nov 23, 2026.",src:["s_speed","ft_aivres","fr"]},
+  th:{x:600,y:585,t:"Megaspeed (Thailand)",s:"Thailand",type:"co",listed:true,id:"hQbwuakMImkx8B3YhbGlcw",
+    d:"Receives shipments from Speedmatrix, according to trade records. Added to the Entity List Nov 23, 2026.",src:["s_speed","fr"]},
+  nvi:{x:340,y:590,t:"NVIDIA International",s:"NVIDIA affiliate",type:"co",id:"iJawlPiLiOXM3i57Q5wQpw",
+    d:"Trade records show shipments from Speedmatrix to this NVIDIA affiliate. The records don't say what they contained or why. Hardware returns are common.",src:["s_speed"]},
+  aivres:{x:130,y:410,t:"Aivres Systems",s:"U.S. server maker · not listed",type:"co",id:"AyIzhROGRdxVhVGRWL0WnQ",
+    d:"A U.S. server maker in San Jose. Sayari records it as a subsidiary of Inspur Electronic Information Industry, part of the Inspur group on the Entity List since 2023. Aivres itself isn't on the list. Sayari's trade records show it as Speedmatrix's largest supplier. The NYT reports it exported at least $5.6 billion of technology to Southeast Asia from April 2024 to February 2026.",src:["s_aivres","s_speed","ft_aivres"]},
+  inspur:{x:130,y:250,t:"Inspur (China)",s:"parent · Entity List 2023",type:"co",listed:true,id:"z1jH7m8HkjpQBo_MS76W3A",
+    d:"Inspur Electronic Information Industry, a major Chinese server maker. Sayari records Aivres as its subsidiary. The Inspur group was added to the Entity List in March 2023.",src:["s_aivres","ft_aivres"]},
+  giga:{x:150,y:540,t:"Giga Computing",s:"Taiwan server maker",type:"co",id:"uS70FSscYjnSmIHjz_I0rA",
+    d:"A Taiwanese server maker. Trade records show it shipping to both Megaspeed International and Speedmatrix. Nothing here suggests it did anything wrong.",src:["s_mega","s_speed"]},
+  apex:{x:760,y:60,t:"Apex Enterprise Solutions",s:"Singapore",type:"co",listed:true,id:null,
+    d:"Added to the Entity List with the Megaspeed companies on Nov 23, 2026. Reporting says Speedmatrix pledged equipment to Apex under a June 2024 agreement. Not traced in Sayari for this snapshot.",src:["fr"]}
+};
+const EDGES = [
+  ["tan","swift","own"],["swift","mega","own"],["road","mega","former"],
+  ["mega","au","own"],["mega","my","own"],["mega","speed","own"],["mega","msf","former"],["wfct","msf","own"],
+  ["inspur","aivres","parent"],["aivres","speed","trade"],["giga","speed","trade"],["giga","mega","trade"],
+  ["speed","th","trade"],["speed","nvi","trade"]
+];

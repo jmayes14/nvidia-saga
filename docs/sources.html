@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources · The NVIDIA Saga</title>
+<meta name="description" content="Sources and research method.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-layer="§">
+<header class="phead"><div class="wrap">
+  <div class="bignum" aria-hidden="true">§</div>
+  <div class="kicker">Sources & method</div>
+  <h1>Sources</h1>
+  <p class="lede">Web sources were found with Tavily, and official pages were read in full before use. Company ownership, registration dates and trade links come from Sayari's knowledge graph, using company relationships rather than name searches, which bring back unrelated records. Each Sayari fact links to its record.</p>
+</div></header>
+<main><div class="wrap">
+
+<section class="block">
+  <ol class="sources" id="srcList"></ol>
+</section>
+<section class="block">
+  <div class="panel"><h3>Left out on purpose</h3><p>Sayari risk scores; names of company secretaries and directors who are private individuals and haven't been named in reporting; ID numbers of people; ownership links Sayari marks only as "possibly the same"; and personal details beyond what NVIDIA and governments have said.</p></div>
+</section>
+
+</div></main>
+<script src="assets/data.js"></script>
+<script src="assets/layout.js"></script>
+<script>
+document.getElementById("srcList").innerHTML=SRC_ORDER.map(k=>{const s=SOURCES[k];
+ return `<li id="src-${k}"><span class="tag ${KIND[s.k][0]}">${KIND[s.k][1]}</span><a href="${s.u}" target="_blank" rel="noopener">${s.t}</a></li>`;}).join("");
+if(location.hash){const el=document.querySelector(location.hash); if(el){el.style.outline="1px solid var(--green)"; el.scrollIntoView();}}
+</script>
+</body>
+</html>
