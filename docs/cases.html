@@ -39,7 +39,7 @@ function draw(f){
     <div class="meta">${c.where} · ${c.when}</div>
     <h3>${c.title}</h3><div>${STATUS[c.status]}</div>
     <ul>${c.pts.map(p=>`<li>${p}</li>`).join("")}</ul>
-    <div class="src">Sources: ${c.src.map(cite).join(" ")}${ROUTES[c.id]?` · <a href="routes.html#${c.id}">See route →</a>`:""}</div>
+    <div class="src">Sources: ${c.src.map(cite).join(" ")}${RCASES[c.id]?` · <a href="routes.html#${c.id}">See route →</a>`:""}</div>
   </article>`).join("");
 }
 document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;

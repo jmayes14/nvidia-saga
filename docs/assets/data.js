@@ -68,19 +68,63 @@ const CASES = [
    src:["doj_mega","fr","sg_mha","cnbc_li","ap_mega"]}
 ];
 
-const PLACES = {
-  US:{x:80,y:190,l:"United States"}, TW:{x:520,y:110,l:"Taiwan"}, JP:{x:700,y:60,l:"Japan"},
-  HK:{x:690,y:190,l:"Hong Kong"}, CN:{x:830,y:120,l:"China"}, TH:{x:430,y:230,l:"Thailand"},
-  MY:{x:500,y:300,l:"Malaysia"}, SG:{x:600,y:345,l:"Singapore"}, ID:{x:360,y:330,l:"Indonesia"},
-  SEA:{x:300,y:250,l:"Southeast Asia (unnamed)"}
+/* Route map: real coordinates [lon, lat]. Points mark the place named in the source, not exact addresses. */
+const RPLACES = {
+  us:  {c:[-121.9,37.35], l:"United States"},
+  la:  {c:[-118.05,34.02], l:"Los Angeles area"},
+  sj:  {c:[-121.9,37.35], l:"San Jose, CA"},
+  fl:  {c:[-82.46,27.95], l:"Florida"},
+  tx:  {c:[-95.6,29.6],   l:"Texas"},
+  tw:  {c:[121.3,24.9],   l:"Taiwan"},
+  jp:  {c:[139.7,35.7],   l:"Japan"},
+  hk:  {c:[114.17,22.3],  l:"Hong Kong"},
+  cn:  {c:[113.5,31.0],   l:"Mainland China", end:true},
+  kl:  {c:[101.69,3.14],  l:"Kuala Lumpur"},
+  jb:  {c:[103.65,1.75],  l:"Johor, Malaysia"},
+  my:  {c:[101.2,4.6],    l:"Malaysia"},
+  sg:  {c:[103.82,1.29],  l:"Singapore"},
+  id:  {c:[106.8,-6.2],   l:"Indonesia"},
+  th:  {c:[100.5,13.75],  l:"Thailand"},
+  sea: {c:[107.5,8.5],    l:"SE Asia (country not named)", fuzzy:true}
 };
-const ROUTES = {
-  smci:{n:"Super Micro co-founder",legs:[["US","TW"],["TW","SEA"],["SEA","CN"]],note:"Servers assembled in the U.S. went to Super Micro's Taiwan facilities, then to \"Company-1\" in Southeast Asia. There a logistics company repacked them in unmarked boxes for China.",src:"doj_smci"},
-  taiwan:{n:"Taiwan B300",legs:[["TW","ID"],["ID","CN"],["TW","CN"],["TW","JP"],["JP","HK"],["HK","CN"]],note:"Of 74 servers that reached China, 50 went through Indonesia, 16 went directly, and 8 went through a Japanese company and Hong Kong. Customs stopped 56 more in Taiwan.",src:"tw"},
-  earthmade:{n:"Earthmade",legs:[["US","MY"],["US","SG"],["MY","CN"],["SG","CN"]],note:"Freight forwarders shipped servers to Malaysia and Singapore, where no license was needed. Co-conspirators then reshipped them to China. One shipment of 27 servers went from Los Angeles to Kuala Lumpur.",src:"doj_lui"},
-  florida:{n:"Florida case",legs:[["US","TH"],["US","MY"],["TH","CN"],["MY","CN"]],note:"According to WIRED, the hardware went to China through Thailand and Malaysia using falsified customs paperwork.",src:"wired"},
-  hao:{n:"Hao Global / SANDKYAN",legs:[["US","HK"],["US","CN"]],note:"GPUs were relabeled in U.S. warehouses, declared as generic computer parts, and shipped or attempted to be shipped to China and Hong Kong.",src:"doj_hao"},
-  megaspeed:{n:"Megaspeed (suspected)",legs:[["SG","MY"]],sus:[["MY","CN"]],note:"Singapore says servers bought through Megaspeed passed through Singapore to Malaysia without entering the Singapore market, and are suspected of then going elsewhere. The onward leg to China (dashed) hasn't been proven.",src:"sg_mha"}
+/* Leg types: ship = shipment described in charges/statements; sus = suspected, unproven;
+   money = payment; trade = trade-record link (legal on its face). */
+const RCASES = {
+  smci:{n:"Super Micro co-founder", value:"~$2.5B bought", src:"doj_smci", steps:[
+    {at:"us", t:"\"Company-1\" orders servers from the U.S. manufacturer, claiming to be the end user. Many are assembled in the United States."},
+    {legs:[["us","tw","ship"]], t:"The servers ship to the manufacturer's facilities in Taiwan."},
+    {legs:[["tw","sea","ship"]], t:"They are delivered to Company-1 elsewhere in Southeast Asia. The indictment doesn't name the country."},
+    {legs:[["sea","cn","ship"]], t:"A logistics company repacks them in unmarked boxes and ships them to China. At least about $510 million went this way between late April and mid-May 2025 alone."},
+    {at:"sea", flag:"fake", t:"For an August 2025 audit, thousands of non-working \"dummy\" servers are staged in Company-1's warehouse. A hair dryer is used to swap serial-number stickers."}
+  ]},
+  taiwan:{n:"Taiwan B300", value:"130 servers", src:"tw", steps:[
+    {at:"tw", flag:"fake", t:"130 B300 servers are ordered for a supposed data center in Taiwan. An inspection found it lacked the racks, power and bandwidth to run them."},
+    {legs:[["tw","id","ship"],["id","cn","ship"]], t:"50 servers go to Indonesia, then on to China."},
+    {legs:[["tw","cn","ship"]], t:"16 servers go directly to China."},
+    {legs:[["tw","jp","ship"],["jp","hk","ship"],["hk","cn","ship"]], t:"8 servers go through a defendant-controlled Japanese company and Hong Kong to China."},
+    {at:"tw", flag:"stop", t:"Taiwan customs stops the remaining 56, which had been declared for Japan."}
+  ]},
+  earthmade:{n:"Earthmade", value:">$300M", src:"doj_lui", steps:[
+    {legs:[["my","la","money"]], t:"From January to October 2024, two Malaysia-based shipping companies pay Earthmade more than $176 million."},
+    {legs:[["la","kl","ship"]], t:"January 2024: 27 servers (about $7.6 million) ship from Los Angeles to Kuala Lumpur. The packing list says they are export-controlled."},
+    {legs:[["la","sg","ship"]], t:"Freight forwarders send other servers to Singapore, where no license is needed."},
+    {legs:[["kl","cn","ship"],["sg","cn","ship"]], t:"Co-conspirators reship them to China. In March 2024, a co-conspirator emails a Malaysian official that the 27 servers went to a China-based buyer."}
+  ]},
+  florida:{n:"Florida case", value:"400 A100s", src:"doj_fl", steps:[
+    {legs:[["cn","fl","money"]], t:"More than $3.89 million is wired from China to fund the scheme."},
+    {legs:[["fl","th","ship"],["fl","my","ship"],["th","cn","ship"],["my","cn","ship"]], t:"400 A100 GPUs are exported between October 2024 and January 2025. WIRED reports they went through Thailand and Malaysia using falsified customs paperwork.", src:"wired"},
+    {at:"fl", flag:"stop", t:"Law enforcement stops the next two exports: 10 HPE supercomputers with H100 chips, and 50 H200 GPUs."}
+  ]},
+  hao:{n:"Hao Global / SANDKYAN", value:"≥$160M", src:"doj_hao", steps:[
+    {at:"tx", flag:"fake", t:"GPUs bought through straw purchasers have their NVIDIA labels removed in U.S. warehouses and are relabeled \"SANDKYAN,\" a fake brand, then declared as generic computer parts."},
+    {legs:[["tx","hk","ship"],["tx","cn","ship"]], t:"They are shipped, or attempted to be shipped, to China and Hong Kong. Hao Global's exports total at least $160 million (guilty plea)."},
+    {at:"tx", flag:"stop", t:"Authorities seize more than $50 million in NVIDIA hardware and cash."}
+  ]},
+  megaspeed:{n:"Megaspeed (under investigation)", value:"not charged", src:"sg_mha", steps:[
+    {legs:[["sj","jb","trade"]], t:"Sayari trade records show Aivres, a San Jose server maker that Sayari records as an Inspur subsidiary, shipping to Speedmatrix, Megaspeed's Malaysian subsidiary at Johor data centers. A trade record alone doesn't show wrongdoing.", src:"s_speed"},
+    {legs:[["sg","jb","ship"]], t:"Singapore says servers bought through Megaspeed were exported from Singapore to Malaysia without entering the Singapore market."},
+    {legs:[["jb","cn","sus"]], t:"Singapore suspects they then went to other destinations, contrary to customs declarations. That last leg hasn't been proven, and Megaspeed hasn't been charged."}
+  ]}
 };
 
 const NODES = {
