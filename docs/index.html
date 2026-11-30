@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The NVIDIA Saga</title>
+<meta name="description" content="How restricted NVIDIA AI chips reach China: what NVIDIA makes, the export rules, the court cases, and the Megaspeed company network traced through corporate and trade records.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ef; --paper:#fffdf8; --ink:#1b1d1f; --muted:#5d6166; --line:#ddd8cc;
+  --accent:#0f6b5c; --accent-soft:#dcefe9;
+  --alleged:#9a5b00; --alleged-soft:#fbeed6;
+  --listed:#b3261e; --listed-soft:#f8dedb;
+  --news:#3a5a9b; --news-soft:#e0e8f6;
+  --sayari:#6b3fa0; --sayari-soft:#ece2f7;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121417; --paper:#1a1d21; --ink:#eceae4; --muted:#a3a7ad; --line:#2f343a;
+    --accent:#5cc7b0; --accent-soft:#16332d;
+    --alleged:#f0b45a; --alleged-soft:#3a2a10;
+    --listed:#ff8a80; --listed-soft:#3d1a18;
+    --news:#93b1ec; --news-soft:#1c2740;
+    --sayari:#c4a2f0; --sayari-soft:#2c2140;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121417; --paper:#1a1d21; --ink:#eceae4; --muted:#a3a7ad; --line:#2f343a;
+  --accent:#5cc7b0; --accent-soft:#16332d;
+  --alleged:#f0b45a; --alleged-soft:#3a2a10;
+  --listed:#ff8a80; --listed-soft:#3d1a18;
+  --news:#93b1ec; --news-soft:#1c2740;
+  --sayari:#c4a2f0; --sayari-soft:#2c2140;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:"IBM Plex Serif",Georgia,serif;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(2rem,5vw,3.2rem)}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem)}
+h3{font-size:1.15rem}
+.mono{font-family:"IBM Plex Mono",monospace}
+p{margin:0 0 1em}
+small,.small{font-size:.85rem;color:var(--muted)}
+
+/* layer nav */
+nav.layers{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.layers .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav.layers a{flex:none;text-decoration:none;color:var(--muted);font-size:.85rem;padding:6px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+nav.layers a b{font-family:"IBM Plex Mono",monospace;color:var(--accent);margin-right:4px}
+nav.layers a.on{border-color:var(--line);background:var(--paper);color:var(--ink)}
+
+header.hero{padding:56px 0 32px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.lede{font-size:1.15rem;max-width:720px;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:28px 0 8px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat .n{font-family:"IBM Plex Serif",serif;font-size:1.8rem;font-weight:700}
+.stat .l{font-size:.88rem;color:var(--muted)}
+
+section.layer{padding:48px 0;border-top:1px solid var(--line)}
+.layer-tag{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted);margin-bottom:6px}
+.intro{max-width:740px}
+
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:var(--shadow)}
+.card h3{margin-bottom:.35em}
+.card p:last-child{margin-bottom:0}
+
+.badge{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;padding:2px 7px;border-radius:4px;vertical-align:middle;margin:0 4px 4px 0;white-space:nowrap}
+.b-official{background:var(--accent-soft);color:var(--accent)}
+.b-alleged{background:var(--alleged-soft);color:var(--alleged)}
+.b-listed{background:var(--listed-soft);color:var(--listed)}
+.b-news{background:var(--news-soft);color:var(--news)}
+.b-sayari{background:var(--sayari-soft);color:var(--sayari)}
+.b-guilty{background:var(--ink);color:var(--paper)}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 20px;font-size:.85rem;color:var(--muted)}
+
+/* chain */
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;counter-reset:step}
+.step{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;counter-increment:step}
+.step::before{content:counter(step);position:absolute;top:-10px;left:12px;background:var(--accent);color:var(--paper);font:600 .75rem "IBM Plex Mono",monospace;width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
+.step h3{font-size:1rem;margin-top:6px}
+.step p{font-size:.9rem;margin:0}
+
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 18px 20px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+.timeline li.tighten::before{border-color:var(--listed)}
+.timeline li.loosen::before{border-color:var(--accent);background:var(--accent)}
+.timeline .d{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted)}
+
+/* routes */
+.route-box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:var(--shadow)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pill{font:500 .82rem "IBM Plex Sans",sans-serif;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+svg text{font-family:"IBM Plex Sans",sans-serif}
+.route-note{font-size:.9rem;color:var(--muted);min-height:3em;margin:8px 4px 0}
+
+/* cases */
+.case{display:flex;flex-direction:column}
+.case .meta{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--muted);margin-bottom:6px}
+.case ul{padding-left:18px;margin:6px 0 10px;font-size:.92rem}
+.case .src{margin-top:auto;font-size:.82rem}
+
+/* network */
+.net-wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}
+@media (max-width:860px){.net-wrap{grid-template-columns:1fr}}
+.net-svg{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);width:100%;height:auto;display:block}
+.node{cursor:pointer}
+.node rect{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+.node.listed rect{stroke:var(--listed);stroke-width:2.2}
+.node.person rect{rx:18}
+.node.sel rect{fill:var(--accent-soft);stroke:var(--accent)}
+.node text{fill:var(--ink);font-size:14px}
+.node text.sub{fill:var(--muted);font-size:11.5px}
+.node:focus{outline:none}
+.node:focus-visible rect{stroke:var(--accent);stroke-width:3}
+.edge{fill:none;stroke-width:1.6}
+.edge.own{stroke:var(--ink)}
+.edge.former{stroke:var(--muted);stroke-dasharray:5 4}
+.edge.trade{stroke:var(--sayari);stroke-dasharray:2 3}
+.edge.parent{stroke:var(--news)}
+.edge.dim{opacity:.3}
+.panel{position:sticky;top:70px}
+.panel h3{margin-bottom:4px}
+.panel dl{margin:8px 0;font-size:.88rem}
+.panel dt{color:var(--muted);font-size:.78rem;margin-top:6px}
+.panel dd{margin:0}
+
+/* playbook */
+.play{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.play li{counter-increment:p;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px 52px;position:relative}
+.play li::before{content:counter(p);position:absolute;left:14px;top:12px;font:700 1.3rem "IBM Plex Serif",serif;color:var(--alleged)}
+
+.callout{border-left:4px solid var(--accent);background:var(--paper);padding:14px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.callout.warn{border-color:var(--alleged)}
+.unknown{border:1px dashed var(--alleged);background:var(--alleged-soft);border-radius:10px;padding:14px 16px}
+.unknown h3{color:var(--alleged)}
+
+ol.sources{font-size:.88rem;padding-left:20px}
+ol.sources li{margin-bottom:6px}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.theme-btn{position:fixed;right:12px;bottom:12px;z-index:20;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 12px;font:500 .8rem "IBM Plex Sans";cursor:pointer;box-shadow:var(--shadow)}
+</style>
+</head>
+<body>
+
+<nav class="layers" aria-label="Layers">
+  <div class="wrap" id="layernav">
+    <a href="#top"><b>00</b>Overview</a>
+    <a href="#l1"><b>01</b>What NVIDIA does</a>
+    <a href="#l2"><b>02</b>The rules</a>
+    <a href="#l3"><b>03</b>The routes</a>
+    <a href="#l4"><b>04</b>The cases</a>
+    <a href="#l5"><b>05</b>Megaspeed network</a>
+    <a href="#l6"><b>06</b>Patterns</a>
+    <a href="#l7"><b>07</b>Still unknown</a>
+    <a href="#sources"><b>§</b>Sources</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="kicker">Investigation · updated November 30, 2026</div>
+    <h1>The NVIDIA Saga</h1>
+    <p class="lede">NVIDIA designs the chips that power AI. The U.S. bans selling the best ones to China, but court cases keep showing them getting there anyway, usually through middleman companies in Southeast Asia. This page builds the story up in layers, from what NVIDIA makes down to who owns the companies in the middle.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">17</div><div class="l">people charged across 6 U.S. chip-smuggling investigations, per the Justice and Commerce Departments</div></div>
+      <div class="stat"><div class="n">$2.5B</div><div class="l">of servers bought through one Southeast Asian company in the Super Micro co-founder case (alleged)</div></div>
+      <div class="stat"><div class="n">7</div><div class="l">Megaspeed-related companies added to the U.S. Entity List on Nov 23, 2026</div></div>
+      <div class="stat"><div class="n">Nov 12</div><div class="l">Jensen Huang resigned as NVIDIA's CEO after 33 years</div></div>
+    </div>
+    <div class="legend">
+      <span><span class="badge b-official">OFFICIAL</span>government or company record</span>
+      <span><span class="badge b-alleged">ALLEGED</span>charge, not proven</span>
+      <span><span class="badge b-guilty">GUILTY PLEA</span>admitted in court</span>
+      <span><span class="badge b-news">NEWS</span>reported by the press</span>
+      <span><span class="badge b-sayari">SAYARI</span>corporate or trade record</span>
+      <span><span class="badge b-listed">ENTITY LIST</span>U.S. export blacklist</span>
+    </div>
+  </div>
+</header>
+
+<!-- LAYER 1 -->
+<section class="layer" id="l1">
+  <div class="wrap">
+    <div class="layer-tag">LAYER 01</div>
+    <h2>What NVIDIA actually does</h2>
+    <p class="intro">NVIDIA designs graphics processing units (GPUs), chips that do thousands of small calculations at once. That makes them ideal for training and running AI models. NVIDIA doesn't own the factories that make them. A chip passes through several companies before it is working in a data center, and every handoff is a place where it can be diverted.</p>
+    <div class="chain">
+      <div class="step"><h3>Design</h3><p>NVIDIA in Santa Clara, California designs the chip and writes the software that runs on it.</p></div>
+      <div class="step"><h3>Manufacture</h3><p>A contract chipmaker, mainly TSMC in Taiwan, makes the silicon. Memory makers supply the high-speed memory stacked next to it.</p></div>
+      <div class="step"><h3>Build servers</h3><p>Server makers such as Super Micro, Dell, HPE, Giga Computing and Aivres put eight GPUs into one machine.</p></div>
+      <div class="step"><h3>Sell &amp; ship</h3><p>Distributors and resellers sell servers to data centers. A sale abroad may need a U.S. export license.</p></div>
+      <div class="step"><h3>Run</h3><p>Cloud companies install the servers and rent out computing time.</p></div>
+    </div>
+    <h3 style="margin-top:28px">The chips in these cases</h3>
+    <div class="grid g3">
+      <div class="card"><h3>A100 · H100 · H200</h3><p>Older and mid-generation AI chips (the "Ampere" and "Hopper" lines). They show up in most smuggling cases filed so far.</p></div>
+      <div class="card"><h3>B200 · B300</h3><p>The newer "Blackwell" line. Still barred from China even after the H200 was allowed under license. Both appear in the 2026 cases.</p></div>
+      <div class="card"><h3>H20</h3><p>A weaker version built specifically to meet the China rules. Its sales have been stopped and restarted several times.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LAYER 2 -->
+<section class="layer" id="l2">
+  <div class="wrap">
+    <div class="layer-tag">LAYER 02</div>
+    <h2>The rules, and how they've changed</h2>
+    <p class="intro">Since 2022, exporting advanced AI chips, or servers containing them, to China or Hong Kong has needed a U.S. Commerce Department license. Shipping the same server to Malaysia, Singapore or Thailand generally hasn't. That gap is the whole story. The rules have also tightened and loosened several times.</p>
+    <ul class="timeline">
+      <li class="tighten"><div class="d">Oct 2022</div>First controls: A100 and H100 need a license for China. <span class="badge b-official">OFFICIAL</span></li>
+      <li class="tighten"><div class="d">Mar 2023</div>Chinese server maker Inspur Group added to the Entity List. Its U.S. unit later operates as Aivres (see Layer 05). <span class="badge b-news">NEWS</span></li>
+      <li class="tighten"><div class="d">Oct 2023</div>Rules tightened to cover chips NVIDIA had made specifically for China. <span class="badge b-official">OFFICIAL</span></li>
+      <li class="tighten"><div class="d">Jan 2025</div>"AI Diffusion Rule" sets worldwide chip licensing tiers. <span class="badge b-news">NEWS</span></li>
+      <li class="tighten"><div class="d">Apr 2025</div>Even the China-specific H20 now needs a license. <span class="badge b-news">NEWS</span></li>
+      <li class="loosen"><div class="d">May 2025</div>The Diffusion Rule is rescinded. <span class="badge b-news">NEWS</span></li>
+      <li class="loosen"><div class="d">Jul 2025</div>The government says it will grant H20 licenses again. <span class="badge b-news">NEWS</span></li>
+      <li class="loosen"><div class="d">Dec 8, 2025</div>President Trump says NVIDIA can sell H200 chips to "approved customers" in China. Blackwell chips remain barred. <span class="badge b-news">NEWS</span></li>
+      <li class="tighten"><div class="d">Nov 23, 2026</div>Megaspeed and six related companies are added to the Entity List. <span class="badge b-official">OFFICIAL</span></li>
+    </ul>
+    <div class="callout"><b>Why this matters:</b> when legal sales are allowed for one chip and banned for the next, a buyer in China has a strong reason to get the banned chip some other way. Every case in Layer 04 involves chips or servers that couldn't legally be shipped to China at the time.</div>
+  </div>
+</section>
+
+<!-- LAYER 3 -->
+<section class="layer" id="l3">
+  <div class="wrap">
+    <div class="layer-tag">LAYER 03</div>
+    <h2>The routes</h2>
+    <p class="intro">Pick a case to see the path its chips took, as described by prosecutors. Solid lines are shipments described in charging documents or official statements. Dashed lines are suspected next stops that haven't been proven.</p>
+    <div class="route-box">
+      <div class="pills" id="routePills" role="group" aria-label="Choose a case"></div>
+      <svg id="routeSvg" viewBox="0 0 900 380" role="img" aria-label="Schematic map of smuggling routes"></svg>
+      <p class="route-note" id="routeNote"></p>
+    </div>
+    <p class="small">The map is a schematic, so distances aren't to scale. "Southeast Asia (unnamed)" means the indictment doesn't name the country.</p>
+  </div>
+</section>
+
+<!-- LAYER 4 -->
+<section class="layer" id="l4">
+  <div class="wrap">
+    <div class="layer-tag">LAYER 04</div>
+    <h2>The cases</h2>
+    <p class="intro">Each card is a separate investigation. Unless a card says <span class="badge b-guilty">GUILTY PLEA</span>, everything in it is an accusation, and the people charged are presumed innocent. NVIDIA itself has not been charged in any of these cases.</p>
+    <div class="grid g2" id="cases"></div>
+  </div>
+</section>
+
+<!-- LAYER 5 -->
+<section class="layer" id="l5">
+  <div class="wrap">
+    <div class="layer-tag">LAYER 05 · traced in Sayari</div>
+    <h2>Inside the Megaspeed network</h2>
+    <p class="intro">Megaspeed is a Singapore cloud company that became one of NVIDIA's biggest customers in Southeast Asia. Singapore has been investigating it since February 2025. The U.S. Justice Department is leading a criminal investigation. It has not been charged with a crime. This map comes from company registries and trade records in Sayari. Click any box to see where its information comes from.</p>
+    <div class="legend">
+      <span><svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" stroke="currentColor" stroke-width="2"/></svg> owns</span>
+      <span><svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/></svg> used to own</span>
+      <span style="color:var(--sayari)"><svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="2 3"/></svg> trade records</span>
+      <span style="color:var(--news)"><svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" stroke="currentColor" stroke-width="2"/></svg> parent company</span>
+      <span style="color:var(--listed)">▢ red border = on Entity List</span>
+    </div>
+    <div class="net-wrap">
+      <svg class="net-svg" id="netSvg" viewBox="0 0 1000 640" role="img" aria-label="Ownership and trade network around Megaspeed"></svg>
+      <aside class="card panel" id="netPanel" aria-live="polite"></aside>
+    </div>
+    <div class="callout warn" style="margin-top:20px"><b>Reading this carefully:</b> trade records show that goods moved between two companies. They don't show what was inside every box or where it went next. A company appearing here doesn't mean it broke any law.</div>
+  </div>
+</section>
+
+<!-- LAYER 6 -->
+<section class="layer" id="l6">
+  <div class="wrap">
+    <div class="layer-tag">LAYER 06 · analysis</div>
+    <h2>The patterns that keep repeating</h2>
+    <p class="intro">Across the cases and the Sayari records, the same steps come up again and again. They are what make it hard to see where the chips end up.</p>
+    <ol class="play">
+      <li><b>A new company with a clean history.</b> Earthmade Computer was registered in California on Nov 10, 2023, and prosecutors say its smuggling ran from 2023 to 2024. Megaspeed's Malaysian subsidiaries were all set up between February and July 2024, just as its buying took off. <span class="badge b-sayari">SAYARI</span></li>
+      <li><b>A new name.</b> Megaspeed started out in 2015 as "7Road International," the overseas arm of a Chinese video-game company, and took its current name in March 2023. The Singapore registry keeps both names, but a buyer checking only "Megaspeed" would miss the history. <span class="badge b-sayari">SAYARI</span><span class="badge b-news">NEWS</span></li>
+      <li><b>Ownership moved through a chain of companies.</b> Ownership went from a Hong Kong company, to a British Virgin Islands company (Huang Le Limited), to a Singapore company (Swiftdata) owned by one Singaporean. Swiftdata was registered on Oct 31, 2023, weeks before it took over. <span class="badge b-sayari">SAYARI</span><span class="badge b-news">NEWS</span></li>
+      <li><b>A subsidiary moved outside the blacklist.</b> MSFusion, a Malaysian company that used to belong to Megaspeed, is now 100% owned by WFCT Cayman Holdings. MSFusion was blacklisted, but its new Cayman owner wasn't, and Sayari shows no owner behind it. <span class="badge b-sayari">SAYARI</span></li>
+      <li><b>A supplier one step away from a listed company.</b> Inspur has been on the Entity List since 2023. Its U.S. unit, now called Aivres, isn't on the list, and Sayari's trade records show Aivres shipping to Megaspeed's Malaysian subsidiary. Checking only the buyer's name wouldn't catch this. <span class="badge b-sayari">SAYARI</span><span class="badge b-news">NEWS</span></li>
+      <li><b>Fake paperwork and fake inspections.</b> The cases describe forged end-user papers, staged "dummy" servers, a hair dryer used to swap serial stickers, a made-up "data center" in Taiwan that lacked the power for the servers, and GPUs relabeled with a made-up brand ("SANDKYAN"). <span class="badge b-alleged">ALLEGED</span></li>
+      <li><b>Insiders.</b> The Taiwan case charges an NVIDIA distribution manager and two Super Micro sales managers. The U.S. case charges a Super Micro co-founder. Compliance checks fail when the people running them are allegedly helping. <span class="badge b-alleged">ALLEGED</span></li>
+    </ol>
+    <div class="callout"><b>Takeaway:</b> each check works on its own. Every company here passed someone's screening. The weak point is everything around it: names that change, owners that keep moving, suppliers one step from a listed company, and inspections that can be faked. Corporate and trade records like Sayari's can expose some of that, but only if someone looks beyond the name on the order.</div>
+  </div>
+</section>
+
+<!-- LAYER 7 -->
+<section class="layer" id="l7">
+  <div class="wrap">
+    <div class="layer-tag">LAYER 07</div>
+    <h2>Still unknown</h2>
+    <div class="grid g2">
+      <div class="unknown"><h3>Who is "Company-1"?</h3><p>The Super Micro co-founder indictment describes a Southeast Asian buyer that bought about $2.5 billion of servers, but doesn't name it. This page doesn't guess.</p></div>
+      <div class="unknown"><h3>Who owns WFCT Cayman Holdings?</h3><p>It owns MSFusion outright, and nothing in Sayari shows who owns it. The Cayman Islands doesn't publish shareholder records.</p></div>
+      <div class="unknown"><h3>Who controls Megaspeed?</h3><p>The registry names one Singaporean owner. Singapore officials said Alice Huang was a "key controller" while she was CEO. Megaspeed says she left in 2025. A short seller cited an employee saying she was still the boss. These accounts haven't been reconciled.</p></div>
+      <div class="unknown"><h3>The two Malaysian shipping companies</h3><p>Prosecutors say they paid Earthmade more than $176 million but don't name them. Sayari has no trade records for Earthmade, so the money and the goods can't be traced from its side.</p></div>
+      <div class="unknown"><h3>What's in Speedmatrix's shipments to NVIDIA?</h3><p>Sayari shows shipments from Speedmatrix to NVIDIA International. The records don't say what they were. Returns and repairs are common, so this isn't treated as a red flag.</p></div>
+      <div class="unknown"><h3>The NVIDIA board investigation</h3><p>NVIDIA's board opened an independent investigation on Nov 8, 2026 and said it had no reason to believe confidential information or national security had been compromised. The results aren't public.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="layer" id="ceo">
+  <div class="wrap">
+    <div class="layer-tag">CONTEXT</div>
+    <h2>Why the CEO is part of this</h2>
+    <p class="intro">On Nov 12, 2026, NVIDIA announced that co-founder Jensen Huang had resigned as president, CEO and board member, effective immediately. CFO Colette Kress became interim CEO, and Harvey C. Jones became the board's first chair. NVIDIA didn't give a reason. <span class="badge b-official">OFFICIAL</span></p>
+    <p class="intro">The resignation followed reports about his relationship with Alice Huang, Megaspeed's former CEO. The New York Times reported that U.S. officials suspected she was working for Chinese intelligence. She hasn't been charged. Singapore said it found insufficient evidence that she committed an offense, but warned her for giving inaccurate information and barred her from re-entering the country. <span class="badge b-news">NEWS</span></p>
+    <p class="intro small">This page covers personal matters only as far as they bear on the company and chip-control questions.</p>
+  </div>
+</section>
+
+<section class="layer" id="sources">
+  <div class="wrap">
+    <div class="layer-tag">SOURCES &amp; METHOD</div>
+    <h2>Sources and how this was researched</h2>
+    <p class="intro">Web sources were found with Tavily, and official pages were read in full before use. Company ownership, registration dates and trade links come from Sayari's knowledge graph, using company relationships rather than name searches, which bring back unrelated records. Each Sayari fact links to its record.</p>
+    <p class="intro small"><b>Left out on purpose:</b> Sayari risk scores; names of company secretaries and directors who are private individuals and haven't been named in reporting; ID numbers of people; ownership links Sayari marks only as "possibly the same"; and personal details beyond what NVIDIA and governments have said.</p>
+    <ol class="sources" id="srcList"></ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>An independent research project. Not affiliated with NVIDIA, any company named here, Sayari or any government. Charges are allegations, and everyone charged is presumed innocent unless proven guilty. Corrections are welcome as GitHub issues.</p>
+    <p class="mono">Snapshot: November 30, 2026</p>
+  </div>
+</footer>
+
+<button class="theme-btn" id="themeBtn" type="button">◐ Theme</button>
+
+<script>
+const SAYARI = id => "https://graph.sayari.com/resource/entity/" + id;
+
+/* ---------- sources ---------- */
+const SOURCES = {
+  doj_mega:{t:"DOJ & Commerce joint statement on the Megaspeed investigation (Nov 18, 2026)",u:"https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation",k:"official"},
+  doj_smci:{t:"DOJ: Three charged with conspiring to divert AI technology to China (Mar 19, 2026)",u:"https://www.justice.gov/opa/pr/three-charged-conspiring-unlawfully-divert-cutting-edge-us-artificial-intelligence",k:"official"},
+  doj_lui:{t:"DOJ: California man arrested for smuggling more than $300 million in servers to China (Oct 2026)",u:"https://www.justice.gov/opa/pr/california-man-arrested-smuggling-more-300-million-export-controlled-computer-servers-china",k:"official"},
+  doj_hao:{t:"DOJ: U.S. authorities shut down major China-linked AI tech smuggling network",u:"https://www.justice.gov/opa/pr/us-authorities-shut-down-major-china-linked-ai-tech-smuggling-network",k:"official"},
+  doj_fl:{t:"DOJ: U.S. citizens and Chinese nationals arrested for exporting AI technology to China",u:"https://www.justice.gov/opa/pr/us-citizens-and-chinese-nationals-arrested-exporting-artificial-intelligence-technology",k:"official"},
+  doj_zke:{t:"DOJ: Chinese national and two U.S. citizens charged with conspiring to smuggle AI technology (Mar 25, 2026)",u:"https://www.justice.gov/opa/pr/chinese-national-and-two-us-citizens-charged-conspiring-smuggle-artificial-intelligence",k:"official"},
+  doj_alx:{t:"DOJ: Two Chinese nationals arrested on complaint alleging illegal shipment of AI chips (ALX Solutions)",u:"https://www.justice.gov/opa/pr/two-chinese-nationals-arrested-complaint-alleging-they-illegally-shipped-china-sensitive",k:"official"},
+  fr:{t:"Federal Register 2026-23999: Additions to the Entity List (Nov 25, 2026)",u:"https://regulations.justia.com/regulations/fedreg/2026/11/25/2026-23999.html",k:"official"},
+  nv_ceo:{t:"NVIDIA: NVIDIA Announces CEO Transition (Nov 12, 2026)",u:"https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",k:"official"},
+  tw:{t:"Taiwan indicts nine over Nvidia B300 servers sent to China (Aug 24, 2026), summarizing Reuters/CNA",u:"https://www.implicator.ai/taiwan-indicts-nine-over-74-nvidia-b300-servers-routed-to-china",k:"news"},
+  sg_mha:{t:"AsiaOne: Singapore MHA on Megaspeed and Alice Huang",u:"https://www.asiaone.com/singapore/alice-huang-singapore-entry-ban-nvidia-megaspeed",k:"news"},
+  ap_mega:{t:"AP via The Independent: Megaspeed says Alice Huang left in 2025",u:"https://www.independent.co.uk/news/nvidia-singapore-chinese-todd-blanche-donald-trump-b3085208.html",k:"news"},
+  cnbc_li:{t:"CNBC: U.S. probes Megaspeed, Alice Huang as new figure emerges (Nov 23, 2026)",u:"https://www.cnbc.com/amp/2026/11/23/nvidia-megaspeed-chipmaker-us.html",k:"news"},
+  ft_aivres:{t:"Summary of Financial Times investigation: Megaspeed, Aivres and Inspur",u:"https://mlq.ai/news/ft-investigation-links-alice-huangs-megaspeed-to-a-gaming-group-inspurs-us-unit-and-an-alleged-prince-group-figure",k:"news"},
+  wired:{t:"WIRED: 4 people indicted in alleged conspiracy to smuggle supercomputers and Nvidia chips",u:"https://www.wired.com/story/smuggling-supercomputers-china-nvidia-indictment",k:"news"},
+  h200:{t:"CRN Asia: Trump greenlights Nvidia H200 sales to China",u:"https://www.crnasia.com/news/2026/components-and-peripherals/trump-greenlights-nvidia-h200-chip-sales-to-china-after-mont?itc=refresh",k:"news"},
+  s_mega:{t:"Sayari: Megaspeed International Pte Ltd",u:SAYARI("FN6-5HO_izVKgXRmQfy1jg"),k:"sayari"},
+  s_speed:{t:"Sayari: Speedmatrix Sdn Bhd",u:SAYARI("mT36ZKxU6CJ3k_iSvPbE7g"),k:"sayari"},
+  s_swift:{t:"Sayari: Swiftdata Pte Ltd",u:SAYARI("suMpm_3sU-j4OqC5_21HYA"),k:"sayari"},
+  s_msf:{t:"Sayari: MSFusion Sdn Bhd",u:SAYARI("iIGaqak0QygB_eecCv2FTQ"),k:"sayari"},
+  s_earth:{t:"Sayari: Earthmade Computer Corp",u:SAYARI("ob7j-81fFqM7oiphErBjLQ"),k:"sayari"},
+  s_aivres:{t:"Sayari: Aivres Systems Inc",u:SAYARI("AyIzhROGRdxVhVGRWL0WnQ"),k:"sayari"}
+};
+const KLABEL = {official:"OFFICIAL",news:"NEWS",sayari:"SAYARI"};
+const KCLASS = {official:"b-official",news:"b-news",sayari:"b-sayari"};
+const srcOrder = Object.keys(SOURCES);
+const cite = k => { const i = srcOrder.indexOf(k)+1; return `<a href="#src-${k}" title="${SOURCES[k].t.replace(/"/g,'&quot;')}">[${i}]</a>`; };
+document.getElementById("srcList").innerHTML = srcOrder.map(k=>{
+  const s=SOURCES[k]; return `<li id="src-${k}"><span class="badge ${KCLASS[s.k]}">${KLABEL[s.k]}</span><a href="${s.u}" target="_blank" rel="noopener">${s.t}</a></li>`;
+}).join("");
+
+/* ---------- cases ---------- */
+const CASES = [
+  {id:"smci", title:"Super Micro co-founder case", where:"U.S. · Southern District of New York", when:"Unsealed Mar 19, 2026", status:"alleged",
+   pts:["Three people charged: a Super Micro co-founder, its Taiwan general manager (a fugitive), and a broker described as a \"fixer.\"",
+        "An unnamed Southeast Asian \"Company-1\" bought about $2.5 billion of servers in 2024–2025, supposedly for its own use.",
+        "At least about $510 million was diverted to China between late April and mid-May 2025 alone.",
+        "Thousands of non-working \"dummy\" servers were allegedly staged to fool Super Micro's auditors and a Commerce Department inspection."],
+   src:["doj_smci"]},
+  {id:"taiwan", title:"Taiwan B300 case", where:"Taiwan · Keelung District Prosecutors", when:"Indicted Aug 24, 2026", status:"alleged",
+   pts:["Nine people charged, including a distribution manager at NVIDIA's Taiwan office and two Super Micro Taiwan sales managers.",
+        "130 servers with B300 chips were ordered for a supposed Taiwan facility. 74 reached China (50 via Indonesia, 16 directly, 8 via Japan and Hong Kong). Customs stopped 56.",
+        "The charges are forgery and breach of trust. Breaking U.S. export rules isn't itself a crime in Taiwan. Neither company was charged."],
+   src:["tw"]},
+  {id:"earthmade", title:"Earthmade Computer case", where:"U.S. · Central District of California", when:"Announced Oct 2026", status:"alleged",
+   pts:["Owner Greg Lui is charged with smuggling more than $300 million of GPU servers to China through Malaysia and Singapore.",
+        "From January to October 2024, Earthmade allegedly received more than $176 million from two Malaysia-based shipping companies.",
+        "Sayari shows Earthmade Computer Corp was registered in California on Nov 10, 2023, describes its business as \"Resell Computer Hardware,\" and lists Lui as CEO."],
+   src:["doj_lui","s_earth"]},
+  {id:"hao", title:"Hao Global / \"SANDKYAN\" network", where:"U.S. · Southern District of Texas", when:"Plea Oct 10, 2025", status:"guilty",
+   pts:["Alan Hao Hsu and his Houston-area company Hao Global LLC pleaded guilty to smuggling. Between Oct 2024 and May 2025 they exported or tried to export at least $160 million of H100 and H200 GPUs.",
+        "Two other men are charged. Workers allegedly peeled off NVIDIA labels and relabeled the GPUs \"SANDKYAN,\" a fake brand.",
+        "More than $50 million in NVIDIA hardware and cash was seized."],
+   src:["doj_hao"]},
+  {id:"florida", title:"Florida \"real estate\" case", where:"U.S. · Middle District of Florida", when:"Indictment unsealed 2025", status:"alleged",
+   pts:["Four people charged. 400 A100 GPUs were allegedly exported to China between Oct 2024 and Jan 2025.",
+        "Attempts to ship 10 HPE supercomputers with H100 chips and 50 H200 chips were stopped.",
+        "More than $3.89 million was allegedly wired from China. WIRED reports the purchases went through a sham real estate company."],
+   src:["doj_fl","wired"]},
+  {id:"zke", title:"\"GPU Partnership\" chat case", where:"U.S. · DOJ National Security Division", when:"Announced Mar 25, 2026", status:"alleged",
+   pts:["A Chinese national and two U.S. citizens are charged with conspiring to smuggle GPUs to China.",
+        "Prosecutors quote a group chat: \"I'm not breaking my back. I fake these weeks ago,\" about fake company documents."],
+   src:["doj_zke"]},
+  {id:"alx", title:"ALX Solutions case", where:"U.S. · Central District of California", when:"Complaint, 2025", status:"alleged",
+   pts:["Two Chinese nationals and their El Monte, California company allegedly exported AI chips to China from Oct 2022 to Jul 2025.",
+        "Prosecutors say the company was founded shortly after the license rules took effect."],
+   src:["doj_alx"]},
+  {id:"megaspeed", title:"Megaspeed investigation", where:"U.S. DOJ + Commerce · Singapore police", when:"Open since 2024 · Entity List Nov 23, 2026", status:"open",
+   pts:["Commerce opened an investigation in 2024. NVIDIA put Megaspeed on its \"no sell\" list in June 2025. The Justice Department now leads a criminal investigation.",
+        "Singapore is investigating servers that passed through Singapore to Malaysia and were suspected of going on to other destinations, contrary to customs declarations.",
+        "Separately, a Chinese national, Li Ming, is charged in Singapore with misleading Super Micro. Megaspeed isn't named in those charges.",
+        "No charges against Megaspeed. The company says it runs a lawful business."],
+   src:["doj_mega","fr","sg_mha","cnbc_li","ap_mega"]}
+];
+const STATUS = {alleged:'<span class="badge b-alleged">ALLEGED</span>', guilty:'<span class="badge b-guilty">GUILTY PLEA</span><span class="badge b-alleged">OTHERS ALLEGED</span>', open:'<span class="badge b-listed">ENTITY LIST</span><span class="badge b-official">UNDER INVESTIGATION</span>'};
+document.getElementById("cases").innerHTML = CASES.map(c=>`
+  <article class="card case" id="case-${c.id}">
+    <div class="meta">${c.where} · ${c.when}</div>
+    <h3>${c.title}</h3>
+    <div>${STATUS[c.status]}</div>
+    <ul>${c.pts.map(p=>`<li>${p}</li>`).join("")}</ul>
+    <div class="src">Sources: ${c.src.map(cite).join(" ")}</div>
+  </article>`).join("");
+
+/* ---------- routes ---------- */
+const PLACES = {
+  US:{x:80,y:190,l:"United States"}, TW:{x:520,y:110,l:"Taiwan"}, JP:{x:700,y:60,l:"Japan"},
+  HK:{x:690,y:190,l:"Hong Kong"}, CN:{x:830,y:120,l:"China"}, TH:{x:430,y:230,l:"Thailand"},
+  MY:{x:500,y:300,l:"Malaysia"}, SG:{x:600,y:345,l:"Singapore"}, ID:{x:360,y:330,l:"Indonesia"},
+  SEA:{x:300,y:250,l:"Southeast Asia (unnamed)"}
+};
+const ROUTES = {
+  smci:{n:"Super Micro co-founder case",legs:[["US","TW"],["TW","SEA"],["SEA","CN"]],note:"Servers assembled in the U.S. went to Super Micro's Taiwan facilities, then to \"Company-1\" in Southeast Asia. There a logistics company repacked them in unmarked boxes for China.",src:"doj_smci"},
+  taiwan:{n:"Taiwan B300 case",legs:[["TW","ID"],["ID","CN"],["TW","CN"],["TW","JP"],["JP","HK"],["HK","CN"]],note:"Of 74 servers that reached China, 50 went through Indonesia, 16 went directly, and 8 went through a Japanese company and Hong Kong. Customs stopped 56 more in Taiwan.",src:"tw"},
+  earthmade:{n:"Earthmade",legs:[["US","MY"],["US","SG"],["MY","CN"],["SG","CN"]],note:"Freight forwarders shipped servers to Malaysia and Singapore, where no license was needed. Co-conspirators then reshipped them to China. One shipment of 27 servers went from Los Angeles to Kuala Lumpur.",src:"doj_lui"},
+  florida:{n:"Florida case",legs:[["US","TH"],["US","MY"],["TH","CN"],["MY","CN"]],note:"According to WIRED, the hardware went to China through Thailand and Malaysia using falsified customs paperwork.",src:"wired"},
+  hao:{n:"Hao Global / SANDKYAN",legs:[["US","HK"],["US","CN"]],note:"GPUs were relabeled in U.S. warehouses, declared as generic computer parts, and shipped or attempted to be shipped to China and Hong Kong.",src:"doj_hao"},
+  megaspeed:{n:"Megaspeed (suspected)",legs:[["SG","MY"]],sus:[["MY","CN"]],note:"Singapore says servers bought through Megaspeed passed through Singapore to Malaysia without entering the Singapore market, and are suspected of then going elsewhere. The onward leg to China (dashed) hasn't been proven.",src:"sg_mha"}
+};
+const rs = document.getElementById("routeSvg"), rp = document.getElementById("routePills"), rn = document.getElementById("routeNote");
+function drawRoute(key){
+  const r = ROUTES[key];
+  const used = new Set(); [...r.legs,...(r.sus||[])].forEach(([a,b])=>{used.add(a);used.add(b)});
+  let s = `<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--alleged)"/></marker></defs>`;
+  const line=(a,b,dash)=>{const A=PLACES[a],B=PLACES[b];const dx=B.x-A.x,dy=B.y-A.y,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;
+    const mx=(A.x+B.x)/2 - uy*24, my=(A.y+B.y)/2 + ux*24;
+    return `<path d="M${A.x+ux*14},${A.y+uy*14} Q${mx},${my} ${B.x-ux*16},${B.y-uy*16}" fill="none" stroke="var(--alleged)" stroke-width="2.5" ${dash?'stroke-dasharray="6 5"':''} marker-end="url(#arr)"/>`;};
+  r.legs.forEach(([a,b])=>s+=line(a,b,false));
+  (r.sus||[]).forEach(([a,b])=>s+=line(a,b,true));
+  for(const [k,p] of Object.entries(PLACES)){
+    const on=used.has(k);
+    s+=`<g opacity="${on?1:.35}"><circle cx="${p.x}" cy="${p.y}" r="${k==="CN"?11:8}" fill="${k==="CN"?"var(--listed)":on?"var(--ink)":"var(--line)"}"/>
+      <text x="${p.x}" y="${p.y+(p.y>300?-16:26)}" text-anchor="middle" font-size="14" fill="var(--ink)">${p.l}</text></g>`;
+  }
+  rs.innerHTML=s;
+  rn.innerHTML = r.note + " " + cite(r.src);
+  [...rp.children].forEach(b=>b.setAttribute("aria-pressed", b.dataset.k===key));
+}
+rp.innerHTML = Object.entries(ROUTES).map(([k,r])=>`<button class="pill" type="button" data-k="${k}" aria-pressed="false">${r.n}</button>`).join("");
+rp.addEventListener("click",e=>{const b=e.target.closest(".pill"); if(b) drawRoute(b.dataset.k);});
+drawRoute("smci");
+
+/* ---------- network ---------- */
+const NODES = {
+  road:{x:150,y:70,t:"7Road International HK",s:"Hong Kong · former owner",type:"co",id:"2tnN1g-2O6Y6qClgUtLmCQ",
+    d:"Former 100% shareholder of the Singapore company when it was still called 7Road International. Reporting says 7Road was the overseas arm of a Chinese video-game developer. Sayari connects it to Chinese owners further up the chain, but marks that link only as \"possibly the same,\" so it isn't treated as confirmed here.",src:["s_mega","ap_mega"]},
+  tan:{x:470,y:60,t:"Tan Yong Pong",s:"Singapore · director, 100% owner",type:"person",id:"UgBjqNy6EV40_Aq5bF6rng",
+    d:"Recorded as director and 100% shareholder of Swiftdata. AP reports Megaspeed's shares moved to an entity he owns by November 2023, after a British Virgin Islands company (Huang Le Limited) had held them from March 2023. He hasn't been accused of wrongdoing.",src:["s_swift","ap_mega"]},
+  swift:{x:470,y:180,t:"Swiftdata Pte Ltd",s:"Singapore · reg. Oct 31, 2023",type:"co",listed:true,id:"suMpm_3sU-j4OqC5_21HYA",
+    d:"Megaspeed's parent company, holding 100%. Registered Oct 31, 2023, weeks before it took ownership. Its business is listed as data processing and hosting. Added to the Entity List Nov 23, 2026.",src:["s_swift","fr"]},
+  mega:{x:470,y:310,t:"Megaspeed International",s:"Singapore · reg. 2015 · renamed 2023",type:"co",listed:true,id:"FN6-5HO_izVKgXRmQfy1jg",
+    d:"Registered Sep 28, 2015 as 7Road International Pte Ltd and renamed in 2023. Its business is listed as cloud services, data hosting and games publishing. Owns the Malaysian and Australian subsidiaries. Trade records show it trading with Giga Computing. NVIDIA placed it on a \"no sell\" list in June 2025. Under criminal investigation, not charged. Added to the Entity List Nov 23, 2026.",src:["s_mega","doj_mega","fr"]},
+  au:{x:760,y:180,t:"Megaspeed Australia",s:"Australia · 100% owned",type:"co",id:"9N2Dh4EYOE2zTmNTiWU5Dg",
+    d:"A 100% subsidiary of Megaspeed International. Not among the seven companies added to the Entity List.",src:["s_mega"]},
+  my:{x:830,y:290,t:"Megaspeed Intl Sdn Bhd",s:"Malaysia · reg. Jul 3, 2024",type:"co",listed:true,id:"URvHx-DKHorck1VqtP1WTg",
+    d:"A 100% subsidiary of Megaspeed International, with data processing and hosting as its business. Also recorded as \"PT Megaspeed International,\" the name the Entity List uses under Malaysia.",src:["s_mega","fr"]},
+  msf:{x:830,y:410,t:"MSFusion Sdn Bhd",s:"Malaysia · reg. Mar 7, 2024",type:"co",listed:true,id:"iIGaqak0QygB_eecCv2FTQ",
+    d:"Previously owned by Megaspeed International and Speedmatrix. Now recorded as 100% owned by WFCT Cayman Holdings. Data center and hosting business. Added to the Entity List Nov 23, 2026.",src:["s_msf","fr"]},
+  wfct:{x:830,y:540,t:"WFCT Cayman Holdings",s:"Cayman · current owner of MSFusion",type:"co",id:"I8IaygQ--6o2L3Fgq6f9Hw",
+    d:"Its only relationship in Sayari is owning 100% of MSFusion. No owner on record. Not on the Entity List.",src:["s_msf"]},
+  speed:{x:470,y:450,t:"Speedmatrix Sdn Bhd",s:"Malaysia · reg. Feb 7, 2024",type:"co",listed:true,id:"mT36ZKxU6CJ3k_iSvPbE7g",
+    d:"Megaspeed's Malaysian subsidiary, with addresses at data center campuses in Johor. Sayari shows more than 2,000 incoming shipments and about two dozen outgoing. Its main suppliers are Aivres Systems and Giga Computing. It shipped to Megaspeed (Thailand), NVIDIA International and a Hong Kong logistics company. The FT reports about $4.6 billion of imports declared from Aivres. Added to the Entity List Nov 23, 2026.",src:["s_speed","ft_aivres","fr"]},
+  th:{x:600,y:585,t:"Megaspeed (Thailand)",s:"Thailand",type:"co",listed:true,id:"hQbwuakMImkx8B3YhbGlcw",
+    d:"Receives shipments from Speedmatrix, according to trade records. Added to the Entity List Nov 23, 2026.",src:["s_speed","fr"]},
+  nvi:{x:340,y:590,t:"NVIDIA International",s:"NVIDIA affiliate",type:"co",id:"iJawlPiLiOXM3i57Q5wQpw",
+    d:"Trade records show shipments from Speedmatrix to this NVIDIA affiliate. The records don't say what they contained or why. Hardware returns are common.",src:["s_speed"]},
+  aivres:{x:130,y:410,t:"Aivres Systems",s:"U.S. server maker · not listed",type:"co",id:"AyIzhROGRdxVhVGRWL0WnQ",
+    d:"A U.S. server maker in San Jose. Sayari records it as a subsidiary of Inspur Electronic Information Industry, part of the Inspur group on the Entity List since 2023. Aivres itself isn't on the list. Sayari's trade records show it as Speedmatrix's largest supplier. The NYT reports it exported at least $5.6 billion of technology to Southeast Asia from April 2024 to February 2026.",src:["s_aivres","s_speed","ft_aivres"]},
+  inspur:{x:130,y:250,t:"Inspur (China)",s:"parent · Entity List 2023",type:"co",listed:true,id:"z1jH7m8HkjpQBo_MS76W3A",
+    d:"Inspur Electronic Information Industry, a major Chinese server maker. Sayari records Aivres as its subsidiary. The Inspur group was added to the Entity List in March 2023.",src:["s_aivres","ft_aivres"]},
+  giga:{x:150,y:540,t:"Giga Computing",s:"Taiwan server maker",type:"co",id:"uS70FSscYjnSmIHjz_I0rA",
+    d:"A Taiwanese server maker. Trade records show it shipping to both Megaspeed International and Speedmatrix. Nothing here suggests it did anything wrong.",src:["s_mega","s_speed"]},
+  apex:{x:760,y:60,t:"Apex Enterprise Solutions",s:"Singapore",type:"co",listed:true,id:null,
+    d:"Added to the Entity List with the Megaspeed companies on Nov 23, 2026. Reporting says Speedmatrix pledged equipment to Apex under a June 2024 agreement. Not traced in Sayari for this snapshot.",src:["fr"]}
+};
+const EDGES = [
+  ["tan","swift","own"],["swift","mega","own"],["road","mega","former"],
+  ["mega","au","own"],["mega","my","own"],["mega","speed","own"],["mega","msf","former"],["wfct","msf","own"],
+  ["inspur","aivres","parent"],["aivres","speed","trade"],["giga","speed","trade"],["giga","mega","trade"],
+  ["speed","th","trade"],["speed","nvi","trade"]
+];
+const ns = document.getElementById("netSvg"), np = document.getElementById("netPanel");
+const W=200,H=50;
+function renderNet(sel){
+  let s=`<defs>${["own","former","trade","parent"].map(t=>`<marker id="m-${t}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${t==="trade"?"var(--sayari)":t==="parent"?"var(--news)":t==="former"?"var(--muted)":"var(--ink)"}"/></marker>`).join("")}</defs>`;
+  EDGES.forEach(([a,b,t])=>{
+    const A=NODES[a],B=NODES[b];
+    // clip to box edges
+    const dx=B.x-A.x, dy=B.y-A.y;
+    const clip=(n,sx,sy)=>{const tx=Math.abs(sx)>0?(W/2)/Math.abs(sx):Infinity, ty=Math.abs(sy)>0?(H/2)/Math.abs(sy):Infinity; const k=Math.min(tx,ty); return [n.x+sx*k, n.y+sy*k];};
+    const [x1,y1]=clip(A,dx,dy), [x2,y2]=clip(B,-dx,-dy);
+    const dim = sel && a!==sel && b!==sel ? " dim":"";
+    s+=`<line class="edge ${t}${dim}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#m-${t})"/>`;
+  });
+  for(const [k,n] of Object.entries(NODES)){
+    s+=`<g class="node ${n.type==="person"?"person":""} ${n.listed?"listed":""} ${sel===k?"sel":""}" data-k="${k}" tabindex="0" role="button" aria-label="${n.t}">
+      <rect x="${n.x-W/2}" y="${n.y-H/2}" width="${W}" height="${H}" rx="${n.type==="person"?22:7}"/>
+      <text x="${n.x}" y="${n.y-3}" text-anchor="middle" font-weight="600">${n.t}</text>
+      <text class="sub" x="${n.x}" y="${n.y+13}" text-anchor="middle">${n.s}</text></g>`;
+  }
+  ns.innerHTML=s;
+}
+function showNode(k){
+  const n=NODES[k];
+  renderNet(k);
+  const rel = EDGES.filter(e=>e[0]===k||e[1]===k).map(([a,b,t])=>{
+    const verb={own:"owns",former:"used to own",trade:"ships to",parent:"is parent of"}[t];
+    return `<li>${NODES[a].t} <i>${verb}</i> ${NODES[b].t}</li>`;}).join("");
+  np.innerHTML = `<div class="layer-tag">${n.type==="person"?"PERSON":"COMPANY"}</div>
+    <h3>${n.t}</h3>
+    <div>${n.listed?'<span class="badge b-listed">ENTITY LIST</span>':''}<span class="badge b-sayari">SAYARI</span></div>
+    <p style="font-size:.92rem;margin-top:8px">${n.d}</p>
+    ${rel?`<dl><dt>Links on this map</dt><dd><ul style="padding-left:16px;margin:4px 0">${rel}</ul></dd></dl>`:""}
+    <p class="small">${n.id?`<a href="${SAYARI(n.id)}" target="_blank" rel="noopener">Open in Sayari Graph ↗</a> · `:""}Sources: ${n.src.map(cite).join(" ")}</p>`;
+}
+ns.addEventListener("click",e=>{const g=e.target.closest(".node"); if(g) showNode(g.dataset.k);});
+ns.addEventListener("keydown",e=>{const g=e.target.closest(".node"); if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();showNode(g.dataset.k);}});
+showNode("mega");
+
+/* ---------- nav highlight ---------- */
+const links=[...document.querySelectorAll("#layernav a")];
+const obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id));const on=links.find(a=>a.classList.contains("on"));if(on)on.scrollIntoView({inline:"nearest",block:"nearest"});}})},{rootMargin:"-40% 0px -55% 0px"});
+["top","l1","l2","l3","l4","l5","l6","l7","sources"].forEach(id=>{const el=document.getElementById(id); if(el) obs.observe(el);});
+
+/* ---------- theme ---------- */
+const tb=document.getElementById("themeBtn");
+function setTheme(t){ if(t) document.documentElement.setAttribute("data-theme",t); else document.documentElement.removeAttribute("data-theme"); try{t?localStorage.setItem("theme",t):localStorage.removeItem("theme")}catch(e){} }
+try{const saved=localStorage.getItem("theme"); if(saved) setTheme(saved);}catch(e){}
+tb.addEventListener("click",()=>{const cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"); setTheme(cur==="dark"?"light":"dark");});
+</script>
+</body>
+</html>
