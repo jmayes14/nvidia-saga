@@ -175,3 +175,16 @@ footer{border-top:1px solid var(--line);background:#000;padding:28px 0 48px;font
 html,body{overflow-x:hidden}
 .netscroll{overflow-x:auto;min-width:0}.swipe{display:none}
 @media (max-width:700px){#netSvg{min-width:720px}.swipe{display:block;text-align:center;margin:6px 0 0}}
+
+/* plain-English box */
+.plain{border:1px solid var(--green);background:linear-gradient(180deg,#121a08,#0e1208);padding:0;margin:0 0 32px;max-width:900px}
+.plain summary{cursor:pointer;list-style:none;padding:12px 16px;font:700 1.05rem "Barlow Condensed";text-transform:uppercase;letter-spacing:.05em;display:flex;gap:10px;align-items:center}
+.plain summary::-webkit-details-marker{display:none}
+.plain summary::after{content:"−";margin-left:auto;color:var(--green);font-size:1.3rem}
+.plain:not([open]) summary::after{content:"+"}
+.plain .pl-k{font:600 .68rem "JetBrains Mono";background:var(--green);color:#000;padding:3px 7px;letter-spacing:.1em}
+.plain ul{margin:0;padding:0 16px 8px 36px;font-size:1.02rem}
+.plain li{margin-bottom:6px}
+.pl-words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:8px;padding:10px 16px 16px;border-top:1px solid #2c3a14}
+.pl-words div{font-size:.9rem;color:var(--muted)}
+.pl-words b{display:block;color:var(--ink);font:700 .95rem "Barlow Condensed";text-transform:uppercase;letter-spacing:.04em}
