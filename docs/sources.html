@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=3">
 </head>
 <body data-layer="§">
 <header class="phead"><div class="wrap">
@@ -27,8 +27,8 @@
 </section>
 
 </div></main>
-<script src="assets/data.js"></script>
-<script src="assets/layout.js"></script>
+<script src="assets/data.js?v=3"></script>
+<script src="assets/layout.js?v=3"></script>
 <script>
 document.getElementById("srcList").innerHTML=SRC_ORDER.map(k=>{const s=SOURCES[k];
  return `<li id="src-${k}"><span class="tag ${KIND[s.k][0]}">${KIND[s.k][1]}</span><a href="${s.u}" target="_blank" rel="noopener">${s.t}</a></li>`;}).join("");
