@@ -18,7 +18,7 @@ function cite(k){
 }
 
 
-/* Plain-English summary shown at the top of every page */
+/* Short summary shown at the top of every page */
 const PLAIN = {
   "00":{say:["NVIDIA makes the computer chips that AI runs on.",
              "The U.S. government says the most powerful ones can't be sold to China, because they could help China's military.",
@@ -79,7 +79,7 @@ const PLAIN = {
   if (main && pl) {
     const box=document.createElement("details");
     box.className="plain"; box.open=true;
-    box.innerHTML=`<summary><span class="pl-k">IN PLAIN ENGLISH</span> What this page is saying</summary>
+    box.innerHTML=`<summary><span class="pl-k">SUMMARY</span> What this page is saying</summary>
       <ul>${pl.say.map(s=>`<li>${s}</li>`).join("")}</ul>
       ${pl.words.length?`<div class="pl-words">${pl.words.map(([w,d])=>`<div><b>${w}</b><span>${d}</span></div>`).join("")}</div>`:""}`;
     main.prepend(box);
