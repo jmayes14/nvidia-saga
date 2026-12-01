@@ -1,5 +1,7 @@
 /* All facts live here. Every item names its sources (keys of SOURCES). */
 const SOURCES = {
+  bis_2022:{t:"Commerce Dept (BIS): New export controls on advanced computing and chipmaking items to China (Oct 7, 2022)",u:"https://www.bis.gov/press-release/commerce-implements-new-export-controls-advanced-computing-semiconductor-manufacturing-items-peoples",k:"official"},
+  bis_2023:{t:"Commerce Dept (BIS): Commerce strengthens restrictions on advanced computing chips (Oct 17, 2023)",u:"https://www.bis.gov/press-release/commerce-strengthens-restrictions-advanced-computing-semiconductors-semiconductor-manufacturing-equipment",k:"official"},
   doj_mega:{t:"DOJ & Commerce joint statement on the Megaspeed investigation (Nov 18, 2026)",u:"https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation",k:"official"},
   doj_smci:{t:"DOJ: Three charged with conspiring to divert AI technology to China (Mar 19, 2026)",u:"https://www.justice.gov/opa/pr/three-charged-conspiring-unlawfully-divert-cutting-edge-us-artificial-intelligence",k:"official"},
   doj_lui:{t:"DOJ: California man arrested for smuggling more than $300 million in servers to China (Oct 2026)",u:"https://www.justice.gov/opa/pr/california-man-arrested-smuggling-more-300-million-export-controlled-computer-servers-china",k:"official"},
@@ -9,19 +11,19 @@ const SOURCES = {
   doj_alx:{t:"DOJ: Two Chinese nationals arrested on complaint alleging illegal shipment of AI chips (ALX Solutions)",u:"https://www.justice.gov/opa/pr/two-chinese-nationals-arrested-complaint-alleging-they-illegally-shipped-china-sensitive",k:"official"},
   fr:{t:"Federal Register 2026-23999: Additions to the Entity List (Nov 25, 2026)",u:"https://regulations.justia.com/regulations/fedreg/2026/11/25/2026-23999.html",k:"official"},
   nv_ceo:{t:"NVIDIA: NVIDIA Announces CEO Transition (Nov 12, 2026)",u:"https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",k:"official"},
-  tw:{t:"Taiwan indicts nine over Nvidia B300 servers sent to China (Aug 24, 2026), summarizing Reuters/CNA",u:"https://www.implicator.ai/taiwan-indicts-nine-over-74-nvidia-b300-servers-routed-to-china",k:"news"},
-  sg_mha:{t:"AsiaOne: Singapore MHA on Megaspeed and Alice Huang",u:"https://www.asiaone.com/singapore/alice-huang-singapore-entry-ban-nvidia-megaspeed",k:"news"},
-  ap_mega:{t:"AP via The Independent: Megaspeed says Alice Huang left in 2025",u:"https://www.independent.co.uk/news/nvidia-singapore-chinese-todd-blanche-donald-trump-b3085208.html",k:"news"},
-  cnbc_li:{t:"CNBC: U.S. probes Megaspeed, Alice Huang as new figure emerges (Nov 23, 2026)",u:"https://www.cnbc.com/amp/2026/11/23/nvidia-megaspeed-chipmaker-us.html",k:"news"},
-  ft_aivres:{t:"Summary of Financial Times investigation: Megaspeed, Aivres and Inspur",u:"https://mlq.ai/news/ft-investigation-links-alice-huangs-megaspeed-to-a-gaming-group-inspurs-us-unit-and-an-alleged-prince-group-figure",k:"news"},
-  wired:{t:"WIRED: 4 people indicted in alleged conspiracy to smuggle supercomputers and Nvidia chips",u:"https://www.wired.com/story/smuggling-supercomputers-china-nvidia-indictment",k:"news"},
-  h200:{t:"CRN Asia: Trump greenlights Nvidia H200 sales to China",u:"https://www.crnasia.com/news/2026/components-and-peripherals/trump-greenlights-nvidia-h200-chip-sales-to-china-after-mont?itc=refresh",k:"news"},
   s_mega:{t:"Sayari: Megaspeed International Pte Ltd",u:"https://graph.sayari.com/resource/entity/FN6-5HO_izVKgXRmQfy1jg",k:"sayari"},
   s_speed:{t:"Sayari: Speedmatrix Sdn Bhd",u:"https://graph.sayari.com/resource/entity/mT36ZKxU6CJ3k_iSvPbE7g",k:"sayari"},
   s_swift:{t:"Sayari: Swiftdata Pte Ltd",u:"https://graph.sayari.com/resource/entity/suMpm_3sU-j4OqC5_21HYA",k:"sayari"},
   s_msf:{t:"Sayari: MSFusion Sdn Bhd",u:"https://graph.sayari.com/resource/entity/iIGaqak0QygB_eecCv2FTQ",k:"sayari"},
   s_earth:{t:"Sayari: Earthmade Computer Corp",u:"https://graph.sayari.com/resource/entity/ob7j-81fFqM7oiphErBjLQ",k:"sayari"},
-  s_aivres:{t:"Sayari: Aivres Systems Inc",u:"https://graph.sayari.com/resource/entity/AyIzhROGRdxVhVGRWL0WnQ",k:"sayari"}
+  s_aivres:{t:"Sayari: Aivres Systems Inc",u:"https://graph.sayari.com/resource/entity/AyIzhROGRdxVhVGRWL0WnQ",k:"sayari"},
+  tw:{t:"Taiwan indicts nine over Nvidia B300 servers sent to China (Aug 24, 2026)",via:"Reuters and Focus Taiwan",u:"https://www.implicator.ai/taiwan-indicts-nine-over-74-nvidia-b300-servers-routed-to-china",k:"news"},
+  sg_mha:{t:"AsiaOne: Singapore MHA on Megaspeed and Alice Huang",u:"https://www.asiaone.com/singapore/alice-huang-singapore-entry-ban-nvidia-megaspeed",k:"news"},
+  ap_mega:{t:"AP via The Independent: Megaspeed says Alice Huang left in 2025",u:"https://www.independent.co.uk/news/nvidia-singapore-chinese-todd-blanche-donald-trump-b3085208.html",k:"news"},
+  cnbc_li:{t:"CNBC: U.S. probes Megaspeed, Alice Huang as new figure emerges (Nov 23, 2026)",u:"https://www.cnbc.com/amp/2026/11/23/nvidia-megaspeed-chipmaker-us.html",k:"news"},
+  ft_aivres:{t:"Megaspeed, Aivres and Inspur",via:"the Financial Times",u:"https://mlq.ai/news/ft-investigation-links-alice-huangs-megaspeed-to-a-gaming-group-inspurs-us-unit-and-an-alleged-prince-group-figure",k:"news"},
+  wired:{t:"WIRED: 4 people indicted in alleged conspiracy to smuggle supercomputers and Nvidia chips",u:"https://www.wired.com/story/smuggling-supercomputers-china-nvidia-indictment",k:"news"},
+  h200:{t:"CRN Asia: Trump greenlights Nvidia H200 sales to China",u:"https://www.crnasia.com/news/2026/components-and-peripherals/trump-greenlights-nvidia-h200-chip-sales-to-china-after-mont?itc=refresh",k:"news"}
 };
 const KIND = {official:["t-official","Official"],news:["t-news","News"],sayari:["t-sayari","Sayari"]};
 
@@ -44,13 +46,15 @@ const CASES = [
    src:["doj_lui","s_earth"]},
   {id:"hao", title:"Hao Global / \"SANDKYAN\" network", where:"U.S. · Southern District of Texas", when:"Plea Oct 10, 2025", status:"guilty", juris:"us",
    pts:["Alan Hao Hsu and his Houston-area company Hao Global LLC pleaded guilty to smuggling. Between Oct 2024 and May 2025 they exported or tried to export at least $160 million of H100 and H200 GPUs.",
+        "Hsu and Hao Global received more than $50 million wired from China to fund it.",
         "Two other men are charged. Workers allegedly peeled off NVIDIA labels and relabeled the GPUs \"SANDKYAN,\" a fake brand.",
         "More than $50 million in NVIDIA hardware and cash was seized."],
    src:["doj_hao"]},
-  {id:"florida", title:"Florida \"real estate\" case", where:"U.S. · Middle District of Florida", when:"Indictment unsealed 2025", status:"alleged", juris:"us",
-   pts:["Four people charged. 400 A100 GPUs were allegedly exported to China between Oct 2024 and Jan 2025.",
+  {id:"florida", title:"Florida \"real estate\" case", where:"U.S. · Middle District of Florida", when:"Indictment unsealed", status:"alleged", juris:"us",
+   pts:["Four people charged. Prosecutors say they shipped GPUs to China through Malaysia and Thailand between September 2023 and November 2025, including 400 A100 GPUs.",
+        "The front company, Janford Realtor LLC in Tampa, \"was never involved in any real estate transactions,\" according to the Justice Department.",
         "Attempts to ship 10 HPE supercomputers with H100 chips and 50 H200 chips were stopped.",
-        "More than $3.89 million was allegedly wired from China. WIRED reports the purchases went through a sham real estate company."],
+        "More than $3.89 million was allegedly wired from China to pay for it."],
    src:["doj_fl","wired"]},
   {id:"zke", title:"\"GPU Partnership\" chat case", where:"U.S. · DOJ National Security Division", when:"Announced Mar 25, 2026", status:"alleged", juris:"us",
    pts:["A Chinese national and two U.S. citizens are charged with conspiring to smuggle GPUs to China.",
@@ -112,10 +116,11 @@ const RCASES = {
   ]},
   florida:{n:"Florida case", value:"400 A100s", src:"doj_fl", steps:[
     {legs:[["cn","fl","money"]], t:"More than $3.89 million is wired from China to fund the scheme."},
-    {legs:[["fl","th","ship"],["fl","my","ship"],["th","cn","ship"],["my","cn","ship"]], t:"400 A100 GPUs are exported between October 2024 and January 2025. WIRED reports they went through Thailand and Malaysia using falsified customs paperwork.", src:"wired"},
+    {legs:[["fl","th","ship"],["fl","my","ship"],["th","cn","ship"],["my","cn","ship"]], t:"Using Janford Realtor, a Tampa \"real estate\" company that never did real estate, they buy GPUs and send them to China through Malaysia and Thailand, including 400 A100s exported between October 2024 and January 2025."},
     {at:"fl", flag:"stop", t:"Law enforcement stops the next two exports: 10 HPE supercomputers with H100 chips, and 50 H200 GPUs."}
   ]},
   hao:{n:"Hao Global / SANDKYAN", value:"≥$160M", src:"doj_hao", steps:[
+    {legs:[["cn","tx","money"]], t:"Hsu and Hao Global receive more than $50 million in wire transfers from China to fund the scheme (guilty plea)."},
     {at:"tx", flag:"fake", t:"GPUs bought through straw purchasers have their NVIDIA labels removed in U.S. warehouses and are relabeled \"SANDKYAN,\" a fake brand, then declared as generic computer parts."},
     {legs:[["tx","hk","ship"],["tx","cn","ship"]], t:"They are shipped, or attempted to be shipped, to China and Hong Kong. Hao Global's exports total at least $160 million (guilty plea)."},
     {at:"tx", flag:"stop", t:"Authorities seize more than $50 million in NVIDIA hardware and cash."}

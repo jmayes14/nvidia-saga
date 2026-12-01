@@ -51,9 +51,9 @@ const PLAIN = {
   "07":{say:["These are questions the records can't answer yet.",
              "They're listed separately so nothing is guessed at or presented as fact."],
         words:[["Cayman Islands","A place where companies can be registered without publicly naming their owners."]]},
-  "§":{say:["This page lists where every fact on the site came from.",
-            "The small numbers in brackets, like [3], on other pages link to an entry here."],
-        words:[["Official","Comes from a government or company record."],["News","Reported by journalists."],["Sayari","From company and trade records."]]}
+  "§":{say:["This page shows where every fact came from and how much to trust each kind of source.",
+            "The small numbers in brackets on other pages, like [3], link to a source here."],
+        words:[]}
 };
 
 (function(){

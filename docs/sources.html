@@ -8,31 +8,69 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=7">
 </head>
 <body data-layer="§">
 <header class="phead"><div class="wrap">
   <div class="bignum" aria-hidden="true">§</div>
   <div class="kicker">Sources & method</div>
   <h1>Sources</h1>
-  <p class="lede">Web sources were found with Tavily, and official pages were read in full before use. Company ownership, registration dates and trade links come from Sayari's knowledge graph, using company relationships rather than name searches, which bring back unrelated records. Each Sayari fact links to its record.</p>
+  <p class="lede">Every fact on this site comes from one of three kinds of sources. Here's what each kind is, how much you can trust it, and the full list.</p>
 </div></header>
 <main><div class="wrap">
 
 <section class="block">
-  <ol class="sources" id="srcList"></ol>
+  <h2>How sure can you be?</h2>
+  <div class="grid g3">
+    <div class="panel">
+      <span class="tag t-official">Official</span>
+      <h3>Government records</h3>
+      <p>The government's or NVIDIA's own words, read on their own websites: the Justice Department, the Commerce Department, the Federal Register and NVIDIA's newsroom.</p>
+      <p class="small"><b>Keep in mind:</b> court cases are the prosecutors' side of the story. Nothing is proven until a court decides, so those facts are marked <span class="tag t-alleged">Alleged</span>.</p>
+    </div>
+    <div class="panel">
+      <span class="tag t-sayari">Sayari</span>
+      <h3>Company records</h3>
+      <p>Official business registrations (who owns a company, when it was set up) and shipping records, collected by a company called Sayari.</p>
+      <p class="small"><b>Keep in mind:</b> usually accurate, but big databases can have mistakes. Every company on the network map links to its record so you can check.</p>
+    </div>
+    <div class="panel">
+      <span class="tag t-news">News</span>
+      <h3>News reports</h3>
+      <p>What journalists found, used mainly for events outside U.S. courts, like the Taiwan case and Singapore's investigation.</p>
+      <p class="small"><b>Keep in mind:</b> two links are summaries of the original Reuters and Financial Times stories. They're labeled below.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Government records</h2>
+  <ol class="sources" id="list-official"></ol>
 </section>
 <section class="block">
-  <div class="panel"><h3>Left out on purpose</h3><p>Sayari risk scores; names of company secretaries and directors who are private individuals and haven't been named in reporting; ID numbers of people; ownership links Sayari marks only as "possibly the same"; and personal details beyond what NVIDIA and governments have said.</p></div>
+  <h2>Company records</h2>
+  <ol class="sources" id="list-sayari"></ol>
+</section>
+<section class="block">
+  <h2>News reports</h2>
+  <ol class="sources" id="list-news"></ol>
+</section>
+
+<section class="block">
+  <div class="panel"><h3>What we chose not to publish</h3><p>Risk scores from Sayari, the names of private people who haven't been named in the news, anyone's ID numbers, company links Sayari isn't sure about, and personal details beyond what NVIDIA and governments have said.</p></div>
 </section>
 
 </div></main>
-<script src="assets/data.js?v=5"></script>
-<script src="assets/layout.js?v=5"></script>
+<script src="assets/data.js?v=7"></script>
+<script src="assets/layout.js?v=7"></script>
 <script>
-document.getElementById("srcList").innerHTML=SRC_ORDER.map(k=>{const s=SOURCES[k];
- return `<li id="src-${k}"><span class="tag ${KIND[s.k][0]}">${KIND[s.k][1]}</span><a href="${s.u}" target="_blank" rel="noopener">${s.t}</a></li>`;}).join("");
-if(location.hash){const el=document.querySelector(location.hash); if(el){el.style.outline="1px solid var(--green)"; el.scrollIntoView();}}
+["official","sayari","news"].forEach(kind=>{
+  document.getElementById("list-"+kind).innerHTML = SRC_ORDER.map((k,i)=>[k,i]).filter(([k])=>SOURCES[k].k===kind).map(([k,i])=>{
+    const s=SOURCES[k];
+    return `<li id="src-${k}" value="${i+1}"><a href="${s.u}" target="_blank" rel="noopener">${s.t}</a>${s.via?` <span class="small">· summary of ${s.via} reporting</span>`:""}</li>`;
+  }).join("");
+});
+if(location.hash){const el=document.querySelector(location.hash); if(el){el.style.outline="1px solid var(--green)"; el.style.outlineOffset="4px"; el.scrollIntoView({block:"center"});}}
 </script>
 </body>
 </html>
